@@ -44,7 +44,7 @@
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    input[type="number"], select, textarea {
+    input[type="number"], textarea {
       width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid #CBD5E1;
       font-size: 0.9rem; font-family: inherit; color: var(--navy); background: #FFFFFF;
     }
@@ -55,7 +55,7 @@
     .check-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
     .check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 600; color: #475569; cursor: pointer; }
 
-    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }
     .btn {
       padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--teal); font-weight: 700;
       font-size: 0.86rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; text-align: center;
@@ -64,7 +64,6 @@
     .btn-solid:hover { background: var(--teal-dark); }
     .btn-ghost { background: #FFFFFF; color: var(--teal-dark); }
     .btn-ghost:hover { background: var(--teal-soft); }
-    .btn-wide { grid-column: span 2; }
 
     .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     .stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
@@ -88,14 +87,6 @@
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); z-index: 5; font-variant-numeric: tabular-nums;
     }
 
-    .table-wrap { margin-top: 18px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { background: #F8FAFC; color: #334155; font-weight: 800; }
-    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .tag-st { background: #DCFCE7; color: #15803D; }
-    .tag-cv { background: #E0F2FE; color: #0369A1; }
-    .tag-sh { background: #FFE4E6; color: #BE123C; }
 
 
     footer { border-top: 1px solid var(--border); background: #F8FAFC; padding: 18px 24px; text-align: center; font-size: 0.86rem; color: var(--muted); }
@@ -680,7 +671,7 @@
       <div class="page-head-row">
         <div>
           <h1>地圖重建</h1>
-          <p>貼上 SPIKE 慢速循線紀錄的陀螺儀偏航角清單，透過航位推算還原 2D 路線與分段建議</p>
+          <p>貼上 SPIKE 慢速循線紀錄的陀螺儀偏航角清單，透過航位推算還原 2D 路線</p>
         </div>
         <button type="button" class="guide-open-btn" id="btn-open-guide">📖 使用教學（程式＋複製動畫）</button>
       </div>
@@ -706,23 +697,11 @@
           </div>
         </div>
 
-        <div class="field">
-          <label for="dir-select">角度正負定義</label>
-          <select id="dir-select">
-            <option value="1">右轉偏航角增加（SPIKE 標準）</option>
-            <option value="-1">左轉偏航角增加（反向安裝）</option>
-          </select>
-        </div>
-
         <div class="check-list">
-          <label class="check-inline"><input type="checkbox" id="chk-unwrap" checked />自動展開 ±180° 跨界跳變</label>
-          <label class="check-inline"><input type="checkbox" id="chk-mat" />顯示 120 × 180 cm 場地比例框</label>
           <label class="check-inline"><input type="checkbox" id="chk-black" />以純黑 1.25 cm 線條預覽</label>
         </div>
 
         <div class="btn-grid">
-          <button type="button" class="btn btn-solid btn-wide" id="btn-sample">載入範例數據</button>
-          <button type="button" class="btn btn-ghost" id="btn-export">匯出 1:1 SVG</button>
           <button type="button" class="btn btn-ghost" id="btn-clear">清空資料</button>
         </div>
 
@@ -749,15 +728,6 @@
         </div>
         <p class="hint-line">提示：電腦滑鼠移過路線、手機或平板點擊／拖曳路線即可顯示圈數與偏航角（點擊空白處關閉）。</p>
 
-        <div class="table-wrap">
-          <h3 class="sec-title" style="margin-bottom:8px;">自動分段路況建議</h3>
-          <table>
-            <thead>
-              <tr><th>段次</th><th>圈數區間</th><th>長度</th><th>累積偏航變化</th><th>路況</th><th>配速建議</th></tr>
-            </thead>
-            <tbody id="seg-tbody"></tbody>
-          </table>
-        </div>
       </section>
     </div>
   </main>
@@ -1054,9 +1024,6 @@
     const yawInput = document.getElementById('yaw-input');
     const intervalInput = document.getElementById('interval-input');
     const wheelInput = document.getElementById('wheel-input');
-    const dirSelect = document.getElementById('dir-select');
-    const chkUnwrap = document.getElementById('chk-unwrap');
-    const chkMat = document.getElementById('chk-mat');
     const chkBlack = document.getElementById('chk-black');
     const canvas = document.getElementById('map-canvas');
     const ctx = canvas.getContext('2d');
@@ -1108,7 +1075,6 @@
       }
       const intervalTurns = Math.max(0.01, parseFloat(intervalInput.value) || 0.22);
       const wheelCm = Math.max(0.5, parseFloat(wheelInput.value) || 17.5);
-      const sign = parseFloat(dirSelect.value) || 1;
       const ds = intervalTurns * wheelCm;
 
       activeIdx = -1;
@@ -1119,7 +1085,6 @@
         document.getElementById('st-turns').textContent = '0.00';
         document.getElementById('st-dist').textContent = '0.0 cm';
         document.getElementById('st-bbox').textContent = '0 × 0 cm';
-        document.getElementById('seg-tbody').innerHTML = '<tr><td colspan="6" style="color:#64748B;">請先在左側貼上偏航角數據或按「載入範例數據」。</td></tr>';
         drawMap();
         return;
       }
@@ -1127,10 +1092,8 @@
       const unwrapped = [raw[0]];
       for (let i = 1; i < raw.length; i++) {
         let d = raw[i] - raw[i - 1];
-        if (chkUnwrap.checked) {
-          while (d < -180) d += 360;
-          while (d > 180) d -= 360;
-        }
+        while (d < -180) d += 360;
+        while (d > 180) d -= 360;
         unwrapped.push(unwrapped[i - 1] + d);
       }
 
@@ -1138,7 +1101,7 @@
       for (let i = 1; i < unwrapped.length; i++) {
         const prev = points[i - 1];
         const d = unwrapped[i] - unwrapped[i - 1];
-        const midRad = ((unwrapped[i - 1] + unwrapped[i]) / 2) * sign * Math.PI / 180;
+        const midRad = ((unwrapped[i - 1] + unwrapped[i]) / 2) * Math.PI / 180;
         points.push({
           x: prev.x + ds * Math.sin(midRad),
           y: prev.y - ds * Math.cos(midRad),
@@ -1162,38 +1125,6 @@
       document.getElementById('st-dist').textContent = last.dist.toFixed(1) + ' cm';
       document.getElementById('st-bbox').textContent = `${bw.toFixed(0)} × ${bh.toFixed(0)} cm`;
 
-      // Group consecutive segments
-      const segs = [];
-      for (let i = 1; i < points.length; i++) {
-        const k = points[i].kind;
-        const prevSeg = segs[segs.length - 1];
-        if (prevSeg && prevSeg.kind === k) {
-          prevSeg.endIdx = i;
-          prevSeg.dSum += points[i].delta;
-        } else {
-          segs.push({ kind: k, startIdx: i - 1, endIdx: i, dSum: points[i].delta });
-        }
-      }
-      const meta = {
-        'straight': { label: '直線段', cls: 'tag-st', advice: '可提速衝刺、微降 P 值' },
-        'curve-r':  { label: '右緩彎', cls: 'tag-cv', advice: '中高速 PD 貼線' },
-        'curve-l':  { label: '左緩彎', cls: 'tag-cv', advice: '中高速 PD 貼線' },
-        'sharp-r':  { label: '右急彎', cls: 'tag-sh', advice: '提前降速＋防爆保護' },
-        'sharp-l':  { label: '左急彎', cls: 'tag-sh', advice: '提前降速＋防爆保護' },
-      };
-      const tbody = document.getElementById('seg-tbody');
-      tbody.innerHTML = segs.map((s, idx) => {
-        const p0 = points[s.startIdx], p1 = points[s.endIdx];
-        const m = meta[s.kind];
-        return `<tr>
-          <td>${idx + 1}</td>
-          <td style="font-variant-numeric:tabular-nums;">${p0.turns.toFixed(2)} ～ ${p1.turns.toFixed(2)}</td>
-          <td style="font-variant-numeric:tabular-nums;">${(p1.dist - p0.dist).toFixed(1)} cm</td>
-          <td style="font-variant-numeric:tabular-nums;">${s.dSum > 0 ? '+' : ''}${s.dSum.toFixed(0)}°</td>
-          <td><span class="tag ${m.cls}">${m.label}</span></td>
-          <td>${m.advice}</td>
-        </tr>`;
-      }).join('');
 
       drawMap();
     }
@@ -1224,11 +1155,6 @@
 
       const padCm = 12;
       minX -= padCm; maxX += padCm; minY -= padCm; maxY += padCm;
-      if (chkMat.checked) {
-        const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
-        minX = Math.min(minX, midX - 90); maxX = Math.max(maxX, midX + 90);
-        minY = Math.min(minY, midY - 60); maxY = Math.max(maxY, midY + 60);
-      }
 
       const scale = Math.min((cw - 44) / Math.max(10, maxX - minX), (ch - 44) / Math.max(10, maxY - minY));
       const ox = cw / 2 - ((minX + maxX) / 2) * scale;
@@ -1249,18 +1175,6 @@
         ctx.strokeStyle = gy % 50 === 0 ? '#CBD5E1' : '#F1F5F9';
         ctx.lineWidth = gy % 50 === 0 ? 1.2 : 1;
         ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(cw, py); ctx.stroke();
-      }
-
-      // Optional 180 x 120 cm reference mat outline
-      if (chkMat.checked) {
-        const midX = (Math.min(...points.map((p) => p.x)) + Math.max(...points.map((p) => p.x))) / 2;
-        const midY = (Math.min(...points.map((p) => p.y)) + Math.max(...points.map((p) => p.y))) / 2;
-        ctx.save();
-        ctx.strokeStyle = '#94A3B8';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
-        ctx.strokeRect(ox + (midX - 90) * scale, oy + (midY - 60) * scale, 180 * scale, 120 * scale);
-        ctx.restore();
       }
 
       // Draw track segments
@@ -1391,38 +1305,12 @@
       if (activeIdx !== -1 && !canvas.contains(e.target)) hideTooltip();
     });
 
-    document.getElementById('btn-sample').addEventListener('click', () => {
-      yawInput.value = SAMPLE_DATA;
-      rebuild();
-    });
     document.getElementById('btn-clear').addEventListener('click', () => {
       yawInput.value = '';
       rebuild();
     });
-    document.getElementById('btn-export').addEventListener('click', () => {
-      if (points.length < 2) return;
-      const pad = 100; // 10cm margin in mm
-      const minX = Math.min(...points.map((p) => p.x * 10)) - pad;
-      const maxX = Math.max(...points.map((p) => p.x * 10)) + pad;
-      const minY = Math.min(...points.map((p) => p.y * 10)) - pad;
-      const maxY = Math.max(...points.map((p) => p.y * 10)) + pad;
-      const w = Math.max(200, Math.ceil(maxX - minX));
-      const h = Math.max(200, Math.ceil(maxY - minY));
-      const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x * 10 - minX).toFixed(1)} ${(p.y * 10 - minY).toFixed(1)}`).join(' ');
-      const svg = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
-  <rect x="0" y="0" width="${w}" height="${h}" fill="#FFFFFF"/>
-  <path d="${d}" fill="none" stroke="#000000" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
-      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'reconstructed_track_1.25cm.svg';
-      document.body.appendChild(a); a.click(); a.remove();
-      URL.revokeObjectURL(url);
-    });
 
-    [yawInput, intervalInput, wheelInput, dirSelect, chkUnwrap, chkMat, chkBlack].forEach((el) => {
+    [yawInput, intervalInput, wheelInput, chkBlack].forEach((el) => {
       el.addEventListener('input', rebuild);
       el.addEventListener('change', rebuild);
     });
