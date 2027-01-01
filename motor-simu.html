@@ -22,6 +22,8 @@
       --yellow: #FFD21E;
       --pink: #EE4290;
       --blue: #1E90E8;
+      --amber: #D97706;
+      --red: #DC2626;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
       --radius-md: 16px;
     }
@@ -36,7 +38,7 @@
       line-height: 1.5;
     }
     .navbar { background: #FFFFFF; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.16rem; }
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .nav-link { padding: 8px 12px; color: #334155; font-weight: 700; font-size: 0.92rem; text-decoration: none; border-radius: 10px; }
@@ -48,22 +50,33 @@
     }
     .nav-btn:hover { background: var(--teal); color: #FFFFFF; }
 
-    main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; flex: 1; }
+    main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 24px 48px; flex: 1; }
     .page-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .page-head h1 { font-size: 1.65rem; font-weight: 800; color: var(--navy); }
     .page-head p { color: var(--muted); font-size: 0.94rem; }
 
-    .layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.92fr); gap: 22px; align-items: start; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.9fr); gap: 22px; align-items: start; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 20px; }
 
-    .canvas-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .canvas-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
     .seg-group { display: inline-flex; background: #F1F5F9; padding: 4px; border-radius: 10px; gap: 4px; }
     .seg-btn {
-      border: none; background: transparent; color: #475569; font-weight: 700; font-size: 0.86rem;
+      border: none; background: transparent; color: #475569; font-weight: 700; font-size: 0.85rem;
       padding: 7px 12px; border-radius: 8px; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
     .seg-btn.active { background: #FFFFFF; color: var(--navy); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
-    .check-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 0.86rem; font-weight: 600; color: #475569; cursor: pointer; user-select: none; }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .zoom-select {
+      padding: 6px 9px; border-radius: 8px; border: 1.5px solid #CBD5E1; background: #FFFFFF;
+      color: var(--navy); font-size: 0.82rem; font-weight: 700; font-family: inherit;
+    }
+
+    .overlay-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;
+      padding: 7px 11px; border-radius: 10px; background: #F8FAFC; border: 1px solid var(--border);
+    }
+    .check-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; font-weight: 700; color: #475569; cursor: pointer; user-select: none; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
     .canvas-wrap {
       position: relative;
@@ -79,57 +92,81 @@
 
     .telemetry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
     .metric { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .metric-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .metric-val { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-label { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .metric-val { font-size: 1.02rem; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    .ctrl-section { margin-bottom: 18px; }
+    .geom-strip {
+      margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+      background: #F0FDFA; border: 1px solid #99F6E4; color: #115E59;
+      font-size: 0.84rem; font-weight: 700; line-height: 1.55; font-variant-numeric: tabular-nums;
+    }
+    .geom-strip span.em { color: #0F172A; font-weight: 800; }
+    .phys-note { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+
+    .ctrl-section { margin-bottom: 16px; }
     .ctrl-section:last-child { margin-bottom: 0; }
-    .ctrl-title { font-size: 0.86rem; font-weight: 800; color: #334155; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .ctrl-title { font-size: 0.85rem; font-weight: 800; color: #334155; margin-bottom: 7px; display: flex; align-items: center; justify-content: space-between; }
 
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mode-btn {
-      padding: 10px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #FFFFFF;
-      color: #475569; font-size: 0.84rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center;
+      padding: 9px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: #FFFFFF;
+      color: #475569; font-size: 0.83rem; font-weight: 700; cursor: pointer; font-family: inherit; text-align: center;
       transition: all 0.15s ease;
     }
     .mode-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #0B4E56; }
 
     select {
-      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #FFFFFF; color: var(--text); font-size: 0.88rem; font-weight: 600; font-family: inherit;
+      width: 100%; padding: 8px 11px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #FFFFFF; color: var(--text); font-size: 0.86rem; font-weight: 600; font-family: inherit;
     }
 
-    .slider-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
-    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-    .slider-label { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+    .slider-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 9px; }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+    .slider-label { font-size: 0.88rem; font-weight: 800; color: var(--navy); }
     .num-input {
-      width: 78px; padding: 5px 8px; border-radius: 8px; border: 1.5px solid #CBD5E1; font-size: 0.96rem;
+      width: 74px; padding: 4px 8px; border-radius: 8px; border: 1.5px solid #CBD5E1; font-size: 0.94rem;
       font-weight: 800; text-align: right; color: var(--navy); font-variant-numeric: tabular-nums;
     }
     input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; height: 6px; }
 
-    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .preset-btn {
-      padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border); background: #FFFFFF;
-      color: #334155; font-size: 0.83rem; font-weight: 700; cursor: pointer; font-family: inherit;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: all 0.14s ease;
+    details.geom-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 10px 13px;
     }
-    .preset-btn:hover { border-color: var(--teal); background: var(--teal-soft); color: #0B4E56; }
-    .preset-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; }
+    details.geom-box summary {
+      cursor: pointer; font-size: 0.86rem; font-weight: 800; color: var(--navy); list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    details.geom-box summary::after { content: '展開調整 ▾'; font-size: 0.76rem; color: var(--teal-dark); font-weight: 700; }
+    details.geom-box[open] summary::after { content: '收合 ▴'; }
+    .geom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .geom-item label { display: block; font-size: 0.77rem; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .geom-item input[type="number"] {
+      width: 100%; padding: 5px 8px; border-radius: 8px; border: 1.5px solid #CBD5E1; font-size: 0.88rem;
+      font-weight: 700; color: var(--navy); background: #FFFFFF; font-variant-numeric: tabular-nums;
+    }
 
-    .block-readout { display: flex; flex-direction: column; gap: 8px; }
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .preset-btn {
+      padding: 7px 9px; border-radius: 9px; border: 1.5px solid var(--border); background: #FFFFFF;
+      color: #334155; font-size: 0.81rem; font-weight: 700; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px; transition: all 0.14s ease;
+    }
+    .preset-btn:hover, .preset-btn.active { border-color: var(--teal); background: var(--teal-soft); color: #0B4E56; }
+    .preset-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; color: var(--teal-dark); font-weight: 700; }
+
+    .block-readout { display: flex; flex-direction: column; gap: 7px; }
     .spike-pill {
-      border-radius: 10px; padding: 10px 12px; color: #FFFFFF; font-size: 0.84rem; font-weight: 700;
-      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      border-radius: 10px; padding: 9px 11px; color: #FFFFFF; font-size: 0.83rem; font-weight: 700;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
     }
     .spike-pill.pink { background: var(--pink); border: 1.5px solid #BF246C; }
     .spike-pill.blue { background: var(--blue); border: 1.5px solid #0E6AB3; }
-    .spike-num { background: #FFFFFF; color: var(--navy); border-radius: 999px; padding: 1px 9px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .spike-num { background: #FFFFFF; color: var(--navy); border-radius: 999px; padding: 1px 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
     .action-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      padding: 9px 14px; border-radius: 9px; border: 1.5px solid var(--teal); font-weight: 700;
-      font-size: 0.88rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+      padding: 8px 13px; border-radius: 9px; border: 1.5px solid var(--teal); font-weight: 700;
+      font-size: 0.85rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease;
     }
     .btn-solid { background: var(--teal); color: #FFFFFF; }
     .btn-solid:hover { background: var(--teal-dark); }
@@ -145,8 +182,10 @@
     @media (max-width: 540px) {
       main { padding: 16px 14px 36px; }
       .panel { padding: 14px; }
+      .canvas-wrap { min-height: 280px; }
       .mode-switch { grid-template-columns: 1fr; }
       .preset-grid { grid-template-columns: 1fr; }
+      .geom-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -181,20 +220,30 @@
   <main>
     <div class="page-head">
       <h1>馬達動作模擬</h1>
-      <p>輸入左右輪速度或藍色原始功率，即時觀察差速轉向、自轉方向與 B 輪 −1 換算</p>
+      <p>依真實公分比例與車體軸距模擬雙輪軌跡、前排顏感掃幅與瞬心（ICC）旋轉半徑</p>
     </div>
 
     <div class="layout">
       <section class="panel">
         <div class="canvas-toolbar">
           <div class="seg-group" role="tablist" aria-label="模擬模式">
-            <button type="button" class="seg-btn active" id="sim-pin">定點旋轉模式</button>
-            <button type="button" class="seg-btn" id="sim-track">真實軌跡模式</button>
+            <button type="button" class="seg-btn active" id="sim-track">真實軌跡模式</button>
+            <button type="button" class="seg-btn" id="sim-pin">定點旋轉模式</button>
           </div>
-          <label class="check-inline" id="track-line-wrap" style="display:none;">
-            <input type="checkbox" id="chk-refline" checked />
-            顯示參考黑線
-          </label>
+          <div class="toolbar-right" id="track-toolbar">
+            <select id="zoom-select" class="zoom-select" aria-label="場地視野縮放">
+              <option value="36">特寫視野（高 36 cm）</option>
+              <option value="48" selected>標準視野（高 48 cm）</option>
+              <option value="76">遠景視野（高 76 cm）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overlay-bar" id="overlay-bar">
+          <label class="check-inline"><input type="checkbox" id="chk-wheels" checked /><span class="swatch" style="background:#1E90E8;"></span><span class="swatch" style="background:#EE4290;margin-left:-2px;"></span>雙輪輪跡</label>
+          <label class="check-inline"><input type="checkbox" id="chk-sensor" checked /><span class="swatch" style="background:#F59E0B;"></span>前顏感軌跡</label>
+          <label class="check-inline"><input type="checkbox" id="chk-icc" checked /><span class="swatch" style="background:#DC2626;border-radius:50%;"></span>瞬心 ICC 與半徑</label>
+          <label class="check-inline"><input type="checkbox" id="chk-refline" checked /><span class="swatch" style="background:#0F172A;"></span>1.25 cm 黑線</label>
         </div>
 
         <div class="canvas-wrap">
@@ -208,17 +257,20 @@
           </div>
           <div class="metric">
             <div class="metric-label">當前動作</div>
-            <div class="metric-val" id="val-action">原地左轉</div>
+            <div class="metric-val" id="val-action">微進左急轉</div>
           </div>
           <div class="metric">
-            <div class="metric-label">左 / 右輪物理速度</div>
-            <div class="metric-val" id="val-lr">-40% / 40%</div>
+            <div class="metric-label">中心半徑 R</div>
+            <div class="metric-val" id="val-radius">3.0 cm</div>
           </div>
           <div class="metric">
-            <div class="metric-label">角速度估計</div>
-            <div class="metric-val" id="val-omega">-114°/s</div>
+            <div class="metric-label">角速度估計 ω</div>
+            <div class="metric-val" id="val-omega">-48°/s</div>
           </div>
         </div>
+
+        <div class="geom-strip" id="geom-strip"></div>
+        <p class="phys-note">※ 本模型假設輪胎純滾動無打滑；實車受萬向輪摩擦與地面反光／打滑影響，真實軌跡半徑會略大一點。</p>
       </section>
 
       <aside class="panel">
@@ -243,17 +295,41 @@
           <div class="slider-card">
             <div class="slider-row">
               <span class="slider-label" id="lbl-1">左輪前進速度 (%)</span>
-              <input type="number" class="num-input" id="num-1" min="-100" max="100" step="1" value="-40" />
+              <input type="number" class="num-input" id="num-1" min="-100" max="100" step="1" value="-5" />
             </div>
-            <input type="range" id="rng-1" min="-100" max="100" step="1" value="-40" />
+            <input type="range" id="rng-1" min="-100" max="100" step="1" value="-5" />
           </div>
           <div class="slider-card">
             <div class="slider-row">
               <span class="slider-label" id="lbl-2">右輪前進速度 (%)</span>
-              <input type="number" class="num-input" id="num-2" min="-100" max="100" step="1" value="40" />
+              <input type="number" class="num-input" id="num-2" min="-100" max="100" step="1" value="15" />
             </div>
-            <input type="range" id="rng-2" min="-100" max="100" step="1" value="40" />
+            <input type="range" id="rng-2" min="-100" max="100" step="1" value="15" />
           </div>
+        </div>
+
+        <div class="ctrl-section">
+          <details class="geom-box" open>
+            <summary>車體尺寸設定（即時連動動畫比例）</summary>
+            <div class="geom-grid">
+              <div class="geom-item">
+                <label for="inp-wheelbase">兩輪中心距 / 軸距 (cm)</label>
+                <input type="number" id="inp-wheelbase" min="7" max="18" step="0.5" value="12.0" />
+              </div>
+              <div class="geom-item">
+                <label for="inp-sensor-d">顏感前伸距 (cm)</label>
+                <input type="number" id="inp-sensor-d" min="2" max="12" step="0.5" value="6.0" />
+              </div>
+              <div class="geom-item">
+                <label for="inp-wheel-circ">輪胎一圈周長 (cm)</label>
+                <input type="number" id="inp-wheel-circ" min="10" max="30" step="0.1" value="17.5" />
+              </div>
+              <div class="geom-item">
+                <label for="inp-vmax">100% 滿速約 (cm/s)</label>
+                <input type="number" id="inp-vmax" min="20" max="80" step="1" value="50" />
+              </div>
+            </div>
+          </details>
         </div>
 
         <div class="ctrl-section">
@@ -261,30 +337,30 @@
           <div class="block-readout">
             <div class="spike-pill pink">
               <span>以</span>
-              <span class="spike-num" id="blk-move-l">-40</span>
-              <span class="spike-num" id="blk-move-r">40</span>
+              <span class="spike-num" id="blk-move-l">-5</span>
+              <span class="spike-num" id="blk-move-r">15</span>
               <span>% 的速度開始移動</span>
             </div>
             <div class="spike-pill blue">
               <span>原始功率：</span>
-              <span>A</span><span class="spike-num" id="blk-raw-a">-40%</span>
-              <span>B</span><span class="spike-num" id="blk-raw-b">-40%</span>
+              <span>A</span><span class="spike-num" id="blk-raw-a">-5%</span>
+              <span>B</span><span class="spike-num" id="blk-raw-b">-15%</span>
             </div>
           </div>
         </div>
 
         <div class="ctrl-section">
-          <div class="ctrl-title">常用動作快捷鍵（以馬達控制 L, R 設定）</div>
+          <div class="ctrl-title">常用動作對照快捷鍵（馬達控制 L, R）</div>
           <div class="preset-grid" id="preset-grid"></div>
         </div>
 
         <div class="ctrl-section">
           <div class="action-bar">
             <button type="button" class="btn btn-solid" id="btn-play">暫停</button>
-            <button type="button" class="btn btn-ghost" id="btn-reset">歸零位置與角度</button>
-            <select id="speed-mult" aria-label="播放倍率" style="width:auto;padding:8px 10px;">
+            <button type="button" class="btn btn-ghost" id="btn-reset">歸零位置與軌跡</button>
+            <select id="speed-mult" aria-label="播放倍率" style="width:auto;padding:7px 9px;">
               <option value="0.5">0.5× 慢動作</option>
-              <option value="1" selected>1× 正常</option>
+              <option value="1" selected>1× 真實速度</option>
               <option value="2">2× 快轉</option>
             </select>
           </div>
@@ -313,42 +389,60 @@
         return this;
       };
     }
+
     const PRESETS = [
+      { label: '防爆左拉', l: -5,  r: 15 },
+      { label: '防爆右拉', l: 15,  r: -5 },
+      { label: '寬弧左轉', l: 5,   r: 15 },
+      { label: '寬弧右轉', l: 15,  r: 5  },
       { label: '原地左轉', l: -40, r: 40 },
-      { label: '原地右轉', l: 40, r: -40 },
-      { label: '直線前進', l: 50, r: 50 },
+      { label: '原地右轉', l: 40,  r: -40 },
+      { label: '直線前進', l: 50,  r: 50 },
       { label: '直線後退', l: -40, r: -40 },
-      { label: '慢速驗證', l: 5, r: 5 },
-      { label: '防爆左拉', l: -5, r: 15 },
-      { label: '防爆右拉', l: 15, r: -5 },
-      { label: '停止', l: 0, r: 0 },
+      { label: '慢速驗證', l: 5,   r: 5  },
+      { label: '停止',     l: 0,   r: 0  },
     ];
 
-    // State: always store canonical physical forward speed (leftCmd, rightCmd) in [-100, 100]
-    let leftCmd = -40;
-    let rightCmd = 40;
+    // Canonical state: physical forward speed in [-100, 100] and real dimensions in cm
+    let leftCmd = -5;
+    let rightCmd = 15;
     let inputMode = 'move';  // 'move' | 'raw'
-    let simMode = 'pin';     // 'pin' | 'track'
+    let simMode = 'track';   // default to REAL trajectory mode so arc movement is visible immediately
     let wiring = 'std';      // 'std' | 'swap' | 'inv'
     let playing = true;
     let speedMult = 1.0;
 
-    // Kinematics pose (headingRad: 0 = up, CW positive)
-    let x = 0, y = 0, headingRad = 0;
-    let treadL = 0, treadR = 0;
-    let trail = [];
+    // Editable robot geometry (cm)
+    let wheelBaseCm = 12.0;    // center-to-center distance between left & right drive wheels
+    let sensorDistCm = 6.0;    // axle midpoint to E-C-D-F color sensor bar center
+    let wheelCircCm = 17.5;    // wheel circumference (default SPIKE Prime 17.5 cm)
+    let maxSpeedCmS = 50.0;    // approximate speed at 100% (cm/s)
+    let viewHeightCm = 48.0;   // vertical visible span of tabletop field in track mode
 
-    function clamp(v) { return Math.max(-100, Math.min(100, Math.round(Number(v) || 0))); }
+    // World pose in cm (0,0 = field center; headingRad: 0 = UP, CW positive)
+    let xCm = 0, yCm = 0, headingRad = 0;
+    let treadLCm = 0, treadRCm = 0;
+    let trailC = [];
+    let trailL = [];
+    let trailR = [];
+    let trailS = [];
+
+    function clampSpeed(v) { return Math.max(-100, Math.min(100, Math.round(Number(v) || 0))); }
+    function clampNum(v, lo, hi, fallback) {
+      const n = parseFloat(v);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(lo, Math.min(hi, n));
+    }
 
     function lrToRaw(l, r) {
       if (wiring === 'std')  return { a: l, b: -r };
       if (wiring === 'swap') return { a: -r, b: l };
-      return { a: -l, b: r }; // 'inv'
+      return { a: -l, b: r };
     }
     function rawToLR(a, b) {
       if (wiring === 'std')  return { l: a, r: -b };
       if (wiring === 'swap') return { l: b, r: -a };
-      return { l: -a, r: b }; // 'inv'
+      return { l: -a, r: b };
     }
 
     function normalizeDeg(deg) {
@@ -362,10 +456,45 @@
       if (l === -r) return l < 0 ? '原地左轉' : '原地右轉';
       if (l > 0 && r > 0) return l < r ? '前進左弧' : '前進右弧';
       if (l < 0 && r < 0) return l > r ? '後退左弧' : '後退右弧';
-      if (l < 0 && r > 0) return '急彎左拉';
-      if (l > 0 && r < 0) return '急彎右拉';
       if (l === 0) return r > 0 ? '左輪軸左轉' : '左輪軸倒退';
-      return l > 0 ? '右輪軸右轉' : '右輪軸倒退';
+      if (r === 0) return l > 0 ? '右輪軸右轉' : '右輪軸倒退';
+      const sum = l + r;
+      if (l < 0 && r > 0) return sum > 0 ? '微進左急轉' : '微退左急轉';
+      return sum > 0 ? '微進右急轉' : '微退右急轉';
+    }
+
+    function getKinematics() {
+      const vL = (leftCmd / 100) * maxSpeedCmS;
+      const vR = (rightCmd / 100) * maxSpeedCmS;
+      const v = 0.5 * (vL + vR);
+      const omega = (vL - vR) / wheelBaseCm; // rad/s, CW positive
+      const hasTurn = Math.abs(omega) > 1e-4;
+      const rIcc = hasTurn ? (v / omega) : Infinity; // signed offset along RIGHT vector
+      return { vL, vR, v, omega, hasTurn, rIcc };
+    }
+
+    function getPartPositions() {
+      const cosH = Math.cos(headingRad), sinH = Math.sin(headingRad);
+      const halfL = wheelBaseCm / 2;
+      return {
+        cx: xCm, cy: yCm,
+        lx: xCm - halfL * cosH, ly: yCm - halfL * sinH,
+        rx: xCm + halfL * cosH, ry: yCm + halfL * sinH,
+        sx: xCm + sensorDistCm * sinH, sy: yCm - sensorDistCm * cosH,
+      };
+    }
+
+    function clearTrails() {
+      const p = getPartPositions();
+      trailC = [{ x: p.cx, y: p.cy }];
+      trailL = [{ x: p.lx, y: p.ly }];
+      trailR = [{ x: p.rx, y: p.ry }];
+      trailS = [{ x: p.sx, y: p.sy }];
+    }
+
+    function resetPose() {
+      xCm = 0; yCm = 0; headingRad = 0;
+      clearTrails();
     }
 
     const num1 = document.getElementById('num-1');
@@ -392,15 +521,44 @@
       document.getElementById('blk-move-r').textContent = rightCmd;
       document.getElementById('blk-raw-a').textContent = raw.a + '%';
       document.getElementById('blk-raw-b').textContent = raw.b + '%';
-      document.getElementById('val-lr').textContent = `${leftCmd}% / ${rightCmd}%`;
       document.getElementById('val-action').textContent = describeAction(leftCmd, rightCmd);
-      // Angular speed estimate (visual scale matching SPIKE typical ~12cm wheelbase)
-      const omegaDeg = ((leftCmd - rightCmd) * 1.43);
-      document.getElementById('val-omega').textContent = (omegaDeg > 0 ? '+' : '') + Math.round(omegaDeg) + '°/s';
+
+      const k = getKinematics();
+      const omegaDeg = k.omega * 180 / Math.PI;
+      document.getElementById('val-omega').textContent = (omegaDeg > 0.4 ? '+' : '') + Math.round(omegaDeg) + '°/s';
+
+      const gStrip = document.getElementById('geom-strip');
+      if (!k.hasTurn) {
+        document.getElementById('val-radius').textContent = '∞ (直線)';
+        gStrip.innerHTML = leftCmd === 0 && rightCmd === 0
+          ? `目前靜止｜軸距 <span class="em">${wheelBaseCm.toFixed(1)} cm</span>、顏感前伸 <span class="em">${sensorDistCm.toFixed(1)} cm</span>`
+          : `直線等速前進（<span class="em">${k.v.toFixed(1)} cm/s</span>）｜兩輪無差速，不會旋轉`;
+      } else {
+        const R = Math.abs(k.rIcc);
+        const sideText = k.rIcc < 0 ? '車身左側' : '車身右側';
+        const locText = R < wheelBaseCm / 2 - 0.05
+          ? '（落在底盤內，接近定點甩頭）'
+          : (Math.abs(R - wheelBaseCm / 2) <= 0.05 ? '（正好壓在內側輪胎上）' : '（落在車身外側，兩輪同向畫弧）');
+        const rL = Math.abs(k.rIcc + wheelBaseCm / 2);
+        const rR = Math.abs(k.rIcc - wheelBaseCm / 2);
+        const rS = Math.hypot(k.rIcc, sensorDistCm);
+        const period = (2 * Math.PI) / Math.abs(k.omega);
+        document.getElementById('val-radius').textContent = R.toFixed(1) + ' cm';
+        gStrip.innerHTML =
+          `瞬心在 <span class="em">${sideText} ${R.toFixed(1)} cm</span> ${locText}<br/>` +
+          `各部位旋轉半徑：左輪 <span class="em">${rL.toFixed(1)} cm</span>｜右輪 <span class="em">${rR.toFixed(1)} cm</span>｜` +
+          `前顏感 <span class="em">${rS.toFixed(1)} cm</span>｜繞一圈約 <span class="em">${period.toFixed(1)} 秒</span>`;
+      }
+
+      // Highlight matching preset button
+      document.querySelectorAll('.preset-btn').forEach((btn, idx) => {
+        const p = PRESETS[idx];
+        btn.classList.toggle('active', p.l === leftCmd && p.r === rightCmd);
+      });
     }
 
     function onInputChange(v1, v2) {
-      v1 = clamp(v1); v2 = clamp(v2);
+      v1 = clampSpeed(v1); v2 = clampSpeed(v2);
       if (inputMode === 'move') { leftCmd = v1; rightCmd = v2; }
       else { const res = rawToLR(v1, v2); leftCmd = res.l; rightCmd = res.r; }
       syncUI();
@@ -410,6 +568,28 @@
     num2.addEventListener('input', () => onInputChange(num1.value, num2.value));
     rng1.addEventListener('input', () => onInputChange(rng1.value, rng2.value));
     rng2.addEventListener('input', () => onInputChange(rng1.value, rng2.value));
+
+    document.getElementById('inp-wheelbase').addEventListener('input', (e) => {
+      wheelBaseCm = clampNum(e.target.value, 7, 18, 12.0);
+      if (simMode === 'track') clearTrails();
+      syncUI();
+    });
+    document.getElementById('inp-sensor-d').addEventListener('input', (e) => {
+      sensorDistCm = clampNum(e.target.value, 2, 12, 6.0);
+      if (simMode === 'track') clearTrails();
+      syncUI();
+    });
+    document.getElementById('inp-wheel-circ').addEventListener('input', (e) => {
+      wheelCircCm = clampNum(e.target.value, 10, 30, 17.5);
+      syncUI();
+    });
+    document.getElementById('inp-vmax').addEventListener('input', (e) => {
+      maxSpeedCmS = clampNum(e.target.value, 20, 80, 50);
+      syncUI();
+    });
+    document.getElementById('zoom-select').addEventListener('change', (e) => {
+      viewHeightCm = parseFloat(e.target.value) || 48;
+    });
 
     document.getElementById('mode-move').addEventListener('click', () => {
       inputMode = 'move';
@@ -428,25 +608,22 @@
       syncUI();
     });
 
-    document.getElementById('sim-pin').addEventListener('click', () => {
-      simMode = 'pin';
-      document.getElementById('sim-pin').classList.add('active');
-      document.getElementById('sim-track').classList.remove('active');
-      document.getElementById('track-line-wrap').style.display = 'none';
-      resetPose();
-    });
     document.getElementById('sim-track').addEventListener('click', () => {
       simMode = 'track';
       document.getElementById('sim-track').classList.add('active');
       document.getElementById('sim-pin').classList.remove('active');
-      document.getElementById('track-line-wrap').style.display = 'inline-flex';
+      document.getElementById('track-toolbar').style.display = 'flex';
+      document.getElementById('overlay-bar').style.display = 'flex';
       resetPose();
     });
-
-    function resetPose() {
-      x = 0; y = 0; headingRad = 0;
-      trail = [{ x: 0, y: 0 }];
-    }
+    document.getElementById('sim-pin').addEventListener('click', () => {
+      simMode = 'pin';
+      document.getElementById('sim-pin').classList.add('active');
+      document.getElementById('sim-track').classList.remove('active');
+      document.getElementById('track-toolbar').style.display = 'none';
+      document.getElementById('overlay-bar').style.display = 'none';
+      resetPose();
+    });
 
     document.getElementById('btn-reset').addEventListener('click', resetPose);
     document.getElementById('btn-play').addEventListener('click', () => {
@@ -471,7 +648,7 @@
       pGrid.appendChild(b);
     });
 
-    // Canvas high-DPI setup & rendering
+    // Canvas DPI & Rendering
     const canvas = document.getElementById('sim-canvas');
     const ctx = canvas.getContext('2d');
     let cw = 640, ch = 480;
@@ -488,19 +665,20 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function drawArrow(px, py, dx, dy, color) {
-      if (Math.hypot(dx, dy) < 3) return;
+    function drawArrow(px, py, dx, dy, color, width = 3) {
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
       ctx.save();
       ctx.strokeStyle = color;
       ctx.fillStyle = color;
-      ctx.lineWidth = 3;
+      ctx.lineWidth = width;
       ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.lineTo(px + dx, py + dy);
       ctx.stroke();
       const ang = Math.atan2(dy, dx);
-      const hl = 8;
+      const hl = Math.min(9, Math.max(6, len * 0.45));
       ctx.beginPath();
       ctx.moveTo(px + dx, py + dy);
       ctx.lineTo(px + dx - hl * Math.cos(ang - 0.45), py + dy - hl * Math.sin(ang - 0.45));
@@ -510,29 +688,80 @@
       ctx.restore();
     }
 
-    function drawGrid() {
+    function drawPhysicalGrid(pxPerCm) {
       ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, cw, ch);
-      ctx.strokeStyle = '#E2E8F0';
-      ctx.lineWidth = 1;
-      const step = 32;
-      ctx.beginPath();
-      for (let gx = (cw / 2) % step; gx < cw; gx += step) {
-        ctx.moveTo(gx, 0); ctx.lineTo(gx, ch);
+      const cx = cw / 2, cy = ch / 2;
+      const halfWCm = cx / pxPerCm;
+      const halfHCm = cy / pxPerCm;
+
+      // 5 cm minor grid, 10 cm major grid
+      const x0 = Math.floor(-halfWCm / 5) * 5, x1 = Math.ceil(halfWCm / 5) * 5;
+      const y0 = Math.floor(-halfHCm / 5) * 5, y1 = Math.ceil(halfHCm / 5) * 5;
+      for (let gx = x0; gx <= x1; gx += 5) {
+        const px = cx + gx * pxPerCm;
+        ctx.strokeStyle = gx % 10 === 0 ? '#CBD5E1' : '#E9EEF5';
+        ctx.lineWidth = gx % 10 === 0 ? 1.1 : 0.8;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, ch); ctx.stroke();
       }
-      for (let gy = (ch / 2) % step; gy < ch; gy += step) {
-        ctx.moveTo(0, gy); ctx.lineTo(cw, gy);
+      for (let gy = y0; gy <= y1; gy += 5) {
+        const py = cy + gy * pxPerCm;
+        ctx.strokeStyle = gy % 10 === 0 ? '#CBD5E1' : '#E9EEF5';
+        ctx.lineWidth = gy % 10 === 0 ? 1.1 : 0.8;
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(cw, py); ctx.stroke();
+      }
+
+      // Subtle origin crosshair
+      ctx.save();
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(cx - 10, cy); ctx.lineTo(cx + 10, cy); ctx.moveTo(cx, cy - 10); ctx.lineTo(cx, cy + 10); ctx.stroke();
+      ctx.restore();
+
+      // 10 cm scale bar at bottom-left
+      const barPx = 10 * pxPerCm;
+      const bx = 14, by = ch - 16;
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
+      ctx.beginPath(); ctx.roundRect(bx - 6, by - 20, barPx + 12, 26, 6); ctx.fill();
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(bx, by - 4); ctx.lineTo(bx, by); ctx.lineTo(bx + barPx, by); ctx.lineTo(bx + barPx, by - 4);
+      ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '700 10.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('10 cm', bx + barPx / 2, by - 7);
+      ctx.restore();
+    }
+
+    function drawTrail(pts, color, pxPerCm, width, dash = []) {
+      if (pts.length < 2) return;
+      const cx = cw / 2, cy = ch / 2;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        const px = cx + pts[i].x * pxPerCm;
+        const py = cy + pts[i].y * pxPerCm;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       }
       ctx.stroke();
+      ctx.restore();
     }
 
     function drawCompass(cx, cy, r) {
       ctx.save();
       ctx.strokeStyle = '#CBD5E1';
       ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
 
       for (let deg = 0; deg < 360; deg += 15) {
         const a = (deg - 90) * Math.PI / 180;
@@ -544,7 +773,6 @@
         ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
         ctx.stroke();
       }
-
       ctx.fillStyle = '#475569';
       ctx.font = '700 12px system-ui, sans-serif';
       ctx.textAlign = 'center';
@@ -554,90 +782,122 @@
       ctx.fillText('90°', cx + r + 20, cy);
       ctx.fillText('-90°', cx - r - 22, cy);
 
-      // Curved turn indicator arrow if turning
       const diff = leftCmd - rightCmd;
       if (Math.abs(diff) > 1) {
         const dir = diff > 0 ? 1 : -1;
-        const arcR = r - 24;
+        const arcR = r - 22;
         const startA = headingRad - Math.PI / 2;
         const span = dir * Math.min(1.4, Math.abs(diff) / 80);
-        ctx.strokeStyle = dir > 0 ? '#EE4290' : '#00A8B5';
+        const col = dir > 0 ? '#EE4290' : '#00A8B5';
+        ctx.strokeStyle = col;
         ctx.lineWidth = 3.5;
         ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(cx, cy, arcR, startA, startA + span, dir < 0);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, arcR, startA, startA + span, dir < 0); ctx.stroke();
         const ea = startA + span;
         const tx = -dir * Math.sin(ea), ty = dir * Math.cos(ea);
-        drawArrow(cx + Math.cos(ea) * arcR - tx * 4, cy + Math.sin(ea) * arcR - ty * 4, tx * 8, ty * 8, dir > 0 ? '#EE4290' : '#00A8B5');
+        drawArrow(cx + Math.cos(ea) * arcR - tx * 4, cy + Math.sin(ea) * arcR - ty * 4, tx * 8, ty * 8, col);
       }
       ctx.restore();
     }
 
-    function drawRobot(rx, ry, ang, scale) {
+    // Draw robot at TRUE physical cm dimensions scaled by pxPerCm!
+    function drawRobotPhysical(px, py, ang, pxPerCm) {
+      const halfL = (wheelBaseCm / 2) * pxPerCm;
+      const wheelDiamCm = wheelCircCm / Math.PI;          // ~5.57 cm for 17.5 cm tire
+      const wheelLen = Math.max(24, wheelDiamCm * pxPerCm);
+      const wheelWid = Math.max(9, 1.9 * pxPerCm);
+      const bodyW = Math.max(28, (wheelBaseCm - 2.6) * pxPerCm);
+      const frontY = -(sensorDistCm - 1.5) * pxPerCm;     // just behind sensor bar
+      const bodyTop = Math.min(-wheelLen * 0.68, frontY);
+      const bodyBot = Math.max(wheelLen * 0.80, 4.4 * pxPerCm);
+      const bodyH = bodyBot - bodyTop;
+      const sensorY = -sensorDistCm * pxPerCm;
+
       ctx.save();
-      ctx.translate(rx, ry);
+      ctx.translate(px, py);
       ctx.rotate(ang);
-      ctx.scale(scale, scale);
 
       // Soft shadow
       ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
       ctx.beginPath();
-      ctx.roundRect(-45, -50, 90, 108, 16);
+      ctx.roundRect(-bodyW / 2 - 4, bodyTop + 3, bodyW + 8, bodyH + 4, Math.max(6, 1.1 * pxPerCm));
       ctx.fill();
 
-      // Wheels with animated tread
-      function drawWheel(wx, treadOffset, speedVal) {
+      // Rear caster/support bar under axle? Subtle axle rod linking both wheels
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = Math.max(2.5, 0.45 * pxPerCm);
+      ctx.beginPath();
+      ctx.moveTo(-halfL, 0);
+      ctx.lineTo(halfL, 0);
+      ctx.stroke();
+
+      // Support arms from chassis to front sensor bar
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = Math.max(2, 0.35 * pxPerCm);
+      ctx.beginPath();
+      ctx.moveTo(-bodyW * 0.30, bodyTop + 4); ctx.lineTo(-bodyW * 0.30, sensorY);
+      ctx.moveTo( bodyW * 0.30, bodyTop + 4); ctx.lineTo( bodyW * 0.30, sensorY);
+      ctx.stroke();
+
+      // Left / Right Wheels with true animated tread
+      function drawWheel(wx, treadOffsetCm, speedVal, portColor) {
         ctx.save();
         ctx.translate(wx, 0);
         ctx.fillStyle = '#0F172A';
         ctx.beginPath();
-        ctx.roundRect(-11, -30, 22, 60, 6);
+        ctx.roundRect(-wheelWid / 2, -wheelLen / 2, wheelWid, wheelLen, 4);
         ctx.fill();
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(-9, -28, 18, 56, 4);
+        ctx.roundRect(-wheelWid / 2 + 1.5, -wheelLen / 2 + 1.5, wheelWid - 3, wheelLen - 3, 3);
         ctx.clip();
-        ctx.fillStyle = '#334155';
-        const step = 11;
-        const off = ((treadOffset % step) + step) % step;
-        for (let ty = -38 + off; ty < 38; ty += step) {
-          ctx.fillRect(-9, ty, 18, 4.5);
+        ctx.fillStyle = '#475569';
+        const stepPx = Math.max(6, 1.1 * pxPerCm);
+        const off = ((treadOffsetCm * pxPerCm) % stepPx + stepPx) % stepPx;
+        for (let ty = -wheelLen / 2 - stepPx + off; ty < wheelLen / 2 + stepPx; ty += stepPx) {
+          ctx.fillRect(-wheelWid / 2 + 1.5, ty, wheelWid - 3, Math.max(2, stepPx * 0.38));
         }
         ctx.restore();
-        // Velocity vector arrow on wheel
-        const vecLen = -(speedVal / 100) * 58;
-        drawArrow(0, 0, 0, vecLen, speedVal >= 0 ? '#00C4D1' : '#F43F85');
+        // Color rim dot distinguishing left (blue) / right (pink)
+        ctx.fillStyle = portColor;
+        ctx.fillRect(-wheelWid / 2, -3, wheelWid, 6);
+        // Live wheel velocity vector arrow
+        const vecLen = -(speedVal / 100) * Math.max(38, 6.2 * pxPerCm);
+        drawArrow(0, 0, 0, vecLen, speedVal >= 0 ? '#00B8C7' : '#E11D48', 2.8);
         ctx.restore();
       }
-      drawWheel(-50, treadL, leftCmd);
-      drawWheel(50, treadR, rightCmd);
+      drawWheel(-halfL, treadLCm, leftCmd, '#1E90E8');
+      drawWheel( halfL, treadRCm, rightCmd, '#EE4290');
 
-      // Chassis body (SPIKE yellow + teal accent)
+      // Chassis body (SPIKE yellow + teal rear hub)
+      const rad = Math.max(6, 1.0 * pxPerCm);
       ctx.fillStyle = '#FFD21E';
       ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(-38, -46, 76, 94, 13);
+      ctx.roundRect(-bodyW / 2, bodyTop, bodyW, bodyH, rad);
       ctx.fill();
       ctx.stroke();
 
-      // Teal rear hub cap
+      // Rear teal hub cap
+      const capH = Math.min(bodyH * 0.32, 2.5 * pxPerCm);
       ctx.fillStyle = '#00A8B5';
       ctx.beginPath();
-      ctx.roundRect(-38, 22, 76, 26, [0, 0, 12, 12]);
+      ctx.roundRect(-bodyW / 2, bodyBot - capH, bodyW, capH, [0, 0, rad, rad]);
       ctx.fill();
       ctx.stroke();
 
       // Center button
       ctx.fillStyle = '#FFD21E';
       ctx.beginPath();
-      ctx.arc(0, 35, 8.5, 0, Math.PI * 2);
+      ctx.arc(0, bodyBot - capH / 2, Math.max(4, Math.min(capH * 0.34, 0.72 * pxPerCm)), 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
 
-      // 5x5 LED matrix showing direction
-      const gx0 = -16, gy0 = -32, sp = 8;
+      // Compact 5x5 LED matrix centered over axle
+      const sp = Math.max(4.5, Math.min(bodyW * 0.13, 0.78 * pxPerCm));
+      const dotR = Math.max(2.6, sp * 0.56);
+      const gy0 = (bodyTop + (bodyBot - capH)) / 2 - 2 * sp;
       let pattern = [];
       if (leftCmd === 0 && rightCmd === 0) pattern = ['2,2'];
       else if (Math.abs(leftCmd - rightCmd) < 4) pattern = leftCmd >= 0 ? ['2,0','1,1','2,1','3,1','2,2','2,3','2,4'] : ['2,4','1,3','2,3','3,3','2,2','2,1','2,0'];
@@ -648,120 +908,195 @@
           const lit = pattern.includes(cc + ',' + rr);
           ctx.fillStyle = lit ? '#FFFFFF' : 'rgba(15, 23, 42, 0.14)';
           ctx.beginPath();
-          ctx.roundRect(gx0 + cc * sp - 2.3, gy0 + rr * sp - 2.3, 4.6, 4.6, 1.2);
+          ctx.roundRect(-2 * sp + cc * sp - dotR / 2, gy0 + rr * sp - dotR / 2, dotR, dotR, 1);
           ctx.fill();
         }
       }
 
-      // Front Color Sensor Bar: E — C — D — F (left to right top-down!)
+      // Wheel axle midpoint dot (reference point for R)
+      ctx.fillStyle = '#0F172A';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, 0, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Front Color Sensor Bar: E — C — D — F (center gap 0.8 cm -> lenses at -4.0, -1.6, +1.6, +4.0 cm)
+      const barHalf = Math.max(4.6 * pxPerCm, halfL * 0.72);
       ctx.strokeStyle = '#0F172A';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(-42, -60); ctx.lineTo(42, -60);
-      ctx.stroke();
+      ctx.lineWidth = Math.max(2.5, 0.35 * pxPerCm);
+      ctx.beginPath(); ctx.moveTo(-barHalf, sensorY); ctx.lineTo(barHalf, sensorY); ctx.stroke();
+
       const sensors = [
-        { x: -39, lbl: 'E', col: '#0284C7' },
-        { x: -13, lbl: 'C', col: '#00A8B5' },
-        { x:  13, lbl: 'D', col: '#00A8B5' },
-        { x:  39, lbl: 'F', col: '#0284C7' },
+        { cm: -4.0, lbl: 'E', col: '#0284C7' },
+        { cm: -1.6, lbl: 'C', col: '#00A8B5' },
+        { cm:  1.6, lbl: 'D', col: '#00A8B5' },
+        { cm:  4.0, lbl: 'F', col: '#0284C7' },
       ];
+      const sw = Math.max(10, 1.8 * pxPerCm);
+      const sh = Math.max(9, 1.4 * pxPerCm);
       sensors.forEach((s) => {
+        const sx = s.cm * pxPerCm;
         ctx.fillStyle = '#0F172A';
-        ctx.beginPath();
-        ctx.roundRect(s.x - 9, -68, 18, 16, 4);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(sx - sw / 2, sensorY - sh / 2, sw, sh, 3); ctx.fill();
         ctx.fillStyle = s.col;
-        ctx.beginPath();
-        ctx.arc(s.x, -60, 4.4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sensorY, Math.max(2.6, 0.42 * pxPerCm), 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0F172A';
-        ctx.font = '800 10px system-ui, sans-serif';
+        ctx.font = '800 9.5px system-ui, sans-serif';
         ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(s.lbl, s.x, -77);
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(s.lbl, sx, sensorY - sh / 2 - 2);
       });
 
-      // Left/Right port labels near wheels
+      // Left / Right port labels outside wheels
       const leftPort = wiring === 'swap' ? 'B' : 'A';
       const rightPort = wiring === 'swap' ? 'A' : 'B';
       ctx.fillStyle = '#0F172A';
       ctx.font = '800 11px system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
       ctx.textAlign = 'right';
-      ctx.fillText(leftPort, -66, 4);
+      ctx.fillText(leftPort, -halfL - wheelWid / 2 - 5, 0);
       ctx.textAlign = 'left';
-      ctx.fillText(rightPort, 66, 4);
+      ctx.fillText(rightPort, halfL + wheelWid / 2 + 5, 0);
 
       ctx.restore();
     }
+
+    function drawICC(pxPerCm, k) {
+      if (!k.hasTurn) return;
+      const cx = cw / 2, cy = ch / 2;
+      const cosH = Math.cos(headingRad), sinH = Math.sin(headingRad);
+      const iccXCm = xCm + k.rIcc * cosH;
+      const iccYCm = yCm + k.rIcc * sinH;
+      const iccPx = cx + iccXCm * pxPerCm;
+      const iccPy = cy + iccYCm * pxPerCm;
+      if (iccPx < -120 || iccPx > cw + 120 || iccPy < -120 || iccPy > ch + 120) return;
+
+      const p = getPartPositions();
+      ctx.save();
+      ctx.strokeStyle = 'rgba(220, 38, 38, 0.55)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
+      // Radius lines: ICC -> axle center, ICC -> sensor center
+      ctx.beginPath();
+      ctx.moveTo(iccPx, iccPy); ctx.lineTo(cx + p.cx * pxPerCm, cy + p.cy * pxPerCm);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(iccPx, iccPy); ctx.lineTo(cx + p.sx * pxPerCm, cy + p.sy * pxPerCm);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Red crosshair dot at ICC
+      ctx.fillStyle = '#DC2626';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(iccPx, iccPy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#991B1B';
+      ctx.font = '800 10.5px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`瞬心 ICC`, iccPx, iccPy + 15);
+      ctx.restore();
+    }
+
+    function pushTrailPoint(arr, x, y) {
+      const last = arr[arr.length - 1];
+      if (!last || Math.hypot(x - last.x, y - last.y) > 0.25) {
+        arr.push({ x, y });
+        if (arr.length > 750) arr.shift();
+      }
+    }
+
+    resetPose();
+    syncUI();
 
     let lastTs = performance.now();
     function tick(ts) {
       const dt = Math.min(0.05, (ts - lastTs) / 1000);
       lastTs = ts;
+      const k = getKinematics();
 
       if (playing) {
         const sdt = dt * speedMult;
-        const speedPx = 1.9; // visual scale: 100% -> 190 px/s
-        const vL = leftCmd * speedPx;
-        const vR = rightCmd * speedPx;
-        const wheelBase = 76; // visual track width px
-        const v = (vL + vR) / 2;
-        const omega = (vL - vR) / wheelBase; // CW positive
+        treadLCm += -k.vL * sdt;
+        treadRCm += -k.vR * sdt;
 
-        treadL += -vL * sdt * 0.45;
-        treadR += -vR * sdt * 0.45;
-
-        headingRad += omega * sdt;
         if (simMode === 'track') {
-          x += Math.sin(headingRad) * v * sdt;
-          y += -Math.cos(headingRad) * v * sdt;
-          const margin = 46;
-          if (Math.abs(x) > cw / 2 - margin) x = -Math.sign(x) * (cw / 2 - margin - 2), trail = [];
-          if (Math.abs(y) > ch / 2 - margin) y = -Math.sign(y) * (ch / 2 - margin - 2), trail = [];
-          const last = trail[trail.length - 1];
-          if (!last || Math.hypot(x - last.x, y - last.y) > 4) {
-            trail.push({ x, y });
-            if (trail.length > 500) trail.shift();
+          // Exact circular arc integration around ICC (zero radial drift!)
+          if (!k.hasTurn) {
+            xCm += Math.sin(headingRad) * k.v * sdt;
+            yCm += -Math.cos(headingRad) * k.v * sdt;
+          } else {
+            const cosH = Math.cos(headingRad), sinH = Math.sin(headingRad);
+            const iccX = xCm + k.rIcc * cosH;
+            const iccY = yCm + k.rIcc * sinH;
+            headingRad += k.omega * sdt;
+            xCm = iccX - k.rIcc * Math.cos(headingRad);
+            yCm = iccY - k.rIcc * Math.sin(headingRad);
           }
+
+          const pxPerCmNow = Math.min(ch / viewHeightCm, cw / (viewHeightCm * 1.33));
+          const halfWCm = (cw / 2) / pxPerCmNow + 6;
+          const halfHCm = (ch / 2) / pxPerCmNow + 6;
+          if (Math.abs(xCm) > halfWCm || Math.abs(yCm) > halfHCm) {
+            if (xCm > halfWCm) xCm = -halfWCm + 2;
+            else if (xCm < -halfWCm) xCm = halfWCm - 2;
+            if (yCm > halfHCm) yCm = -halfHCm + 2;
+            else if (yCm < -halfHCm) yCm = halfHCm - 2;
+            clearTrails();
+          } else {
+            const p = getPartPositions();
+            pushTrailPoint(trailC, p.cx, p.cy);
+            pushTrailPoint(trailL, p.lx, p.ly);
+            pushTrailPoint(trailR, p.rx, p.ry);
+            pushTrailPoint(trailS, p.sx, p.sy);
+          }
+        } else {
+          headingRad += k.omega * sdt;
         }
       }
 
-      drawGrid();
       const cx = cw / 2, cy = ch / 2;
 
-      if (simMode === 'pin') {
-        drawCompass(cx, cy, Math.min(cw, ch) * 0.36);
-        drawRobot(cx, cy, headingRad, 1.15);
-      } else {
+      if (simMode === 'track') {
+        const pxPerCm = Math.min(ch / viewHeightCm, cw / (viewHeightCm * 1.33));
+        drawPhysicalGrid(pxPerCm);
+
+        // True 1.25 cm wide black reference line through origin
         if (document.getElementById('chk-refline').checked) {
-          ctx.save();
+          const lineW = Math.max(2, 1.25 * pxPerCm);
           ctx.fillStyle = '#0F172A';
-          ctx.fillRect(cx - 4.5, 0, 9, ch);
-          ctx.restore();
+          ctx.fillRect(cx - lineW / 2, 0, lineW, ch);
         }
-        if (trail.length > 1) {
-          ctx.save();
-          ctx.strokeStyle = '#00A8B5';
-          ctx.lineWidth = 3;
-          ctx.setLineDash([7, 6]);
-          ctx.beginPath();
-          trail.forEach((pt, idx) => {
-            if (idx === 0) ctx.moveTo(cx + pt.x, cy + pt.y);
-            else ctx.lineTo(cx + pt.x, cy + pt.y);
-          });
-          ctx.stroke();
-          ctx.restore();
+
+        // Wheel & sensor trails (left blue, right pink, center slate dashed, sensor amber dashed)
+        if (document.getElementById('chk-wheels').checked) {
+          drawTrail(trailL, 'rgba(30, 144, 232, 0.78)', pxPerCm, 2.4, leftCmd < 0 ? [4, 4] : []);
+          drawTrail(trailR, 'rgba(238, 66, 144, 0.85)', pxPerCm, 2.6, rightCmd < 0 ? [4, 4] : []);
+          drawTrail(trailC, 'rgba(71, 85, 105, 0.55)', pxPerCm, 1.8, [5, 5]);
         }
-        drawRobot(cx + x, cy + y, headingRad, 0.72);
+        if (document.getElementById('chk-sensor').checked) {
+          drawTrail(trailS, 'rgba(217, 119, 6, 0.9)', pxPerCm, 2.4, [7, 4]);
+        }
+
+        drawRobotPhysical(cx + xCm * pxPerCm, cy + yCm * pxPerCm, headingRad, pxPerCm);
+
+        if (document.getElementById('chk-icc').checked) {
+          drawICC(pxPerCm, k);
+        }
+      } else {
+        const pinPxPerCm = Math.min(cw, ch) * 0.44 / Math.max(13, wheelBaseCm + 4, sensorDistCm * 1.85);
+        drawPhysicalGrid(pinPxPerCm);
+        drawCompass(cx, cy, Math.min(cw, ch) * 0.37);
+        drawRobotPhysical(cx, cy, headingRad, pinPxPerCm);
       }
 
       document.getElementById('val-yaw').textContent = normalizeDeg(headingRad * 180 / Math.PI) + '°';
       requestAnimationFrame(tick);
     }
 
-    syncUI();
     requestAnimationFrame(tick);
-    
+
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});

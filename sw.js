@@ -1,6 +1,6 @@
 // 每次更新任何 HTML、圖片或資料後，請把下方 v1 改成 v2、v3...
 // 學生下次連網開啟時，瀏覽器就會自動清掉舊快取並換成新版！
-const CACHE_NAME = 'spike-toolbox-v2';
+const CACHE_NAME = 'spike-toolbox-v3';
 
 const PRECACHE_ASSETS = [
   './',
