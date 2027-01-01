@@ -97,12 +97,6 @@
     .tag-cv { background: #E0F2FE; color: #0369A1; }
     .tag-sh { background: #FFE4E6; color: #BE123C; }
 
-    details { margin-top: 18px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
-    summary { cursor: pointer; font-weight: 800; color: var(--navy); font-size: 0.92rem; }
-    pre {
-      margin-top: 10px; background: #0F172A; color: #E2E8F0; padding: 12px 14px; border-radius: 10px;
-      font-size: 0.82rem; overflow-x: auto; line-height: 1.55;
-    }
 
     footer { border-top: 1px solid var(--border); background: #F8FAFC; padding: 18px 24px; text-align: center; font-size: 0.86rem; color: var(--muted); }
     @media (max-width: 960px) {
@@ -242,19 +236,19 @@
     /* Fake SPIKE Prime mini UI inside animation */
     .spike-mock {
       width: 100%; height: 100%; max-width: 720px; border-radius: 12px;
-      background: #FFFFFF; border: 1.5px solid #CBD5E1; overflow: hidden;
+      background: #FFFFFF; border: 1.5px solid #CBD5E1; overflow: visible;
       display: grid; grid-template-columns: 38% 62%; grid-template-rows: 28px 1fr;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
     }
     .spike-topbar {
       grid-column: 1 / -1; height: 28px; background: #00A8B5; color: #FFFFFF;
-      font-size: 0.72rem; font-weight: 800; padding: 0 12px;
+      font-size: 0.72rem; font-weight: 800; padding: 0 12px; border-radius: 10px 10px 0 0;
       display: flex; align-items: center; justify-content: space-between;
     }
     .spike-topbar-dots { display: inline-flex; gap: 5px; }
     .spike-topbar-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.55); display: block; }
     .spike-left {
-      position: relative; z-index: 3;
+      position: relative; z-index: 3; border-radius: 0 0 0 10px;
       background: #F8FAFC; border-right: 1px solid #E2E8F0; padding: 12px;
       display: flex; flex-direction: column; gap: 8px; font-size: 0.78rem;
     }
@@ -280,52 +274,78 @@
       background: #F4831B; color: #FFFFFF; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
     .spike-right {
-      position: relative; z-index: 2; padding: 12px; display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 4; border-radius: 0 0 10px 0; overflow: visible;
+      padding: 12px; display: flex; align-items: center; justify-content: center;
       background-image: radial-gradient(#CBD5E1 1px, transparent 1px); background-size: 14px 14px;
     }
 
-    /* List Monitor Widget */
+    /* List Monitor Widget (SPIKE 變數小視窗：表單右上角附複製選項) */
     .table-widget {
-      width: 196px; max-width: 92%; background: #FFFFFF; border: 1.8px solid #CBD5E1;
-      border-radius: 10px; overflow: visible; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+      position: relative; width: 214px; max-width: 96%; background: #FFFFFF; border: 1.8px solid #CBD5E1;
+      border-radius: 10px; overflow: visible; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.13);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
     .tw-head {
-      background: #F1F5F9; border-bottom: 1px solid #CBD5E1; padding: 5px 10px; border-radius: 8px 8px 0 0;
-      font-size: 0.78rem; font-weight: 800; color: #0F172A; display: flex; justify-content: space-between;
+      position: relative; z-index: 8; background: #F1F5F9; border-bottom: 1px solid #CBD5E1;
+      padding: 5px 6px 5px 10px; border-radius: 8px 8px 0 0;
+      font-size: 0.78rem; font-weight: 800; color: #0F172A;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .tw-body { padding: 4px 6px; display: flex; flex-direction: column; gap: 3px; position: relative; }
+    .tw-title { display: inline-flex; align-items: center; gap: 5px; }
+    .tw-title-dot { width: 8px; height: 8px; border-radius: 50%; background: #EA580C; display: inline-block; }
+    .tw-copy-trigger {
+      position: relative; width: 26px; height: 24px; border-radius: 6px;
+      border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #334155;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.92rem; font-weight: 900; line-height: 1; flex-shrink: 0; overflow: visible;
+    }
+    .tw-copy-trigger.hint { border-color: #00A8B5; background: #E8F7F8; color: #007F8A; }
+    .tw-copied-pill {
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 6px;
+      background: #10B981; color: #FFFFFF; font-size: 0.68rem; font-weight: 800;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.32);
+    }
+    .tw-copy-menu {
+      position: absolute; right: 0; top: calc(100% + 4px); z-index: 14;
+      width: 84px; height: 32px; border-radius: 8px; background: #FFFFFF;
+      border: 1.5px solid #CBD5E1; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+      display: flex; align-items: center; justify-content: center; padding: 3px;
+      opacity: 0; transform: translateY(-4px) scale(0.95); transform-origin: top right;
+      pointer-events: none;
+    }
+    .tw-copy-item {
+      width: 100%; height: 100%; border-radius: 5px; font-size: 0.76rem; font-weight: 800;
+      color: #0F172A; background: #F1F5F9; display: flex; align-items: center; justify-content: center; gap: 4px;
+      white-space: nowrap;
+    }
+    .tw-body { padding: 4px 6px; display: flex; flex-direction: column; gap: 3px; position: relative; z-index: 1; }
     .tw-row {
       display: grid; grid-template-columns: 24px 1fr; align-items: center; gap: 4px;
       font-size: 0.76rem; font-weight: 700; border-radius: 5px; padding: 2px 4px;
-      transition: background 0.18s ease, color 0.18s ease;
     }
     .tw-idx { color: #64748B; text-align: right; font-variant-numeric: tabular-nums; }
     .tw-val {
       background: #EA580C; color: #FFFFFF; border-radius: 4px; padding: 2px 7px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
-      transition: background 0.18s ease, color 0.18s ease;
     }
-    .tw-row.sel { background: #DBEAFE; }
-    .tw-row.sel .tw-idx { color: #1D4ED8; }
-    .tw-row.sel .tw-val { background: #2563EB; color: #FFFFFF; }
     .tw-foot {
       background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 3px 8px; border-radius: 0 0 8px 8px;
-      font-size: 0.68rem; color: #64748B; font-weight: 700; text-align: center;
+      font-size: 0.67rem; color: #64748B; font-weight: 700; text-align: center;
     }
 
-    /* Animated Cursor & Keycaps */
+    /* Animated Cursor, Rings & Badges */
     .anim-cursor {
-      position: absolute; width: 25px; height: 25px; z-index: 15; pointer-events: none;
+      position: absolute; width: 25px; height: 25px; z-index: 22; pointer-events: none;
       filter: drop-shadow(0 2px 4px rgba(15,23,42,0.35));
       transform: translate(-3px, -2px);
     }
     .click-ring {
       position: absolute; width: 26px; height: 26px; border-radius: 50%;
-      border: 3px solid #00A8B5; opacity: 0; pointer-events: none; z-index: 14;
+      border: 3px solid #00A8B5; opacity: 0; pointer-events: none; z-index: 20;
       transform: translate(-50%, -50%) scale(0.3);
     }
-    .key-combo { display: flex; align-items: center; gap: 6px; margin-top: 10px; justify-content: center; }
+    .click-ring.green { border-color: #10B981; }
+    .key-combo { display: flex; align-items: center; gap: 6px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
     .keycap {
       min-width: 44px; padding: 6px 12px; border-radius: 8px;
       background: #FFFFFF; border: 1.8px solid #94A3B8; border-bottom-width: 4px;
@@ -334,23 +354,23 @@
       transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
     .float-badge {
-      position: absolute; padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 800;
+      position: absolute; padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
       background: #0F172A; color: #FFFFFF; box-shadow: 0 6px 16px rgba(15,23,42,0.22);
-      white-space: nowrap; z-index: 12;
+      white-space: nowrap; z-index: 16;
     }
     .float-badge.teal { background: #00A8B5; }
     .float-badge.green { background: #10B981; }
 
-    /* Scene 0 Animations (cursor anchored inside .fake-chk!) */
-    #scene-0.active .s0-chk { animation: s0Chk 3.0s infinite; }
-    #scene-0.active .s0-chk-mark { animation: s0Mark 3.0s infinite; }
-    #scene-0.active .s0-cursor { animation: s0Cursor 3.0s infinite; }
-    #scene-0.active .s0-ring { animation: s0Ring 3.0s infinite; }
-    #scene-0.active .s0-table { animation: s0Table 3.0s infinite; }
+    /* Scene 0 Animations: 勾選 table 開啟變數小視窗 (3.2s) */
+    #scene-0.active .s0-chk { animation: s0Chk 3.2s infinite; }
+    #scene-0.active .s0-chk-mark { animation: s0Mark 3.2s infinite; }
+    #scene-0.active .s0-cursor { animation: s0Cursor 3.2s infinite; }
+    #scene-0.active .s0-ring { animation: s0Ring 3.2s infinite; }
+    #scene-0.active .s0-table { animation: s0Table 3.2s infinite; }
     @keyframes s0Cursor {
-      0%, 8% { left: 118px; top: 54px; opacity: 1; }
+      0%, 8% { left: 96px; top: 48px; opacity: 1; }
       38%, 88% { left: 8px; top: 9px; opacity: 1; }
-      100% { left: 118px; top: 54px; opacity: 0.25; }
+      100% { left: 96px; top: 48px; opacity: 0.25; }
     }
     @keyframes s0Ring {
       0%, 40% { opacity: 0; transform: translate(-50%,-50%) scale(0.3); }
@@ -368,84 +388,103 @@
       100% { opacity: 0; }
     }
     @keyframes s0Table {
-      0%, 45% { opacity: 0; transform: translateY(18px) scale(0.92); }
+      0%, 45% { opacity: 0; transform: translateY(16px) scale(0.92); }
       56%, 94% { opacity: 1; transform: translateY(0) scale(1); }
-      100% { opacity: 0; transform: translateY(12px) scale(0.95); }
+      100% { opacity: 0; transform: translateY(10px) scale(0.96); }
     }
 
-    /* Scene 1 Animations (cursor anchored inside .tw-body, dragging Row 1 -> Row 5!) */
-    #scene-1.active .s1-cursor { animation: s1Cursor 3.4s infinite; }
-    #scene-1.active .s1-ring { animation: s1Ring 3.4s infinite; }
-    #scene-1.active .s1-r1 { animation: s1Sel1 3.4s infinite; }
-    #scene-1.active .s1-r2 { animation: s1Sel2 3.4s infinite; }
-    #scene-1.active .s1-r3 { animation: s1Sel3 3.4s infinite; }
-    #scene-1.active .s1-r4 { animation: s1Sel4 3.4s infinite; }
-    #scene-1.active .s1-r5 { animation: s1Sel5 3.4s infinite; }
-    #scene-1.active .s1-badge { animation: s1Badge 3.4s infinite; }
+    /* Scene 1 Animations: 點擊表單右上角 -> 選擇「複製」(4.0s) */
+    #scene-1.active .s1-cursor { animation: s1Cursor 4.0s infinite; }
+    #scene-1.active .s1-ring-btn { animation: s1RingBtn 4.0s infinite; }
+    #scene-1.active .s1-trigger { animation: s1Trigger 4.0s infinite; }
+    #scene-1.active .s1-menu { animation: s1Menu 4.0s infinite; }
+    #scene-1.active .s1-item { animation: s1Item 4.0s infinite; }
+    #scene-1.active .s1-ring-menu { animation: s1RingMenu 4.0s infinite; }
+    #scene-1.active .s1-badge { animation: s1Badge 4.0s infinite; }
     @keyframes s1Cursor {
-      0%, 10% { left: 26%; top: 6%; opacity: 0.9; }
-      22% { left: 64%; top: 11%; opacity: 1; }
-      68%, 92% { left: 64%; top: 88%; opacity: 1; }
-      100% { left: 26%; top: 6%; opacity: 0.35; }
+      0%, 6% { left: -46px; top: 96px; opacity: 0.9; }
+      18%, 27% { left: 13px; top: 12px; opacity: 1; }
+      42%, 86% { left: -14px; top: 44px; opacity: 1; }
+      95%, 100% { left: -46px; top: 96px; opacity: 0.25; }
     }
-    @keyframes s1Ring {
-      0%, 20% { opacity: 0; transform: translate(-50%,-50%) scale(0.3); }
-      24% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.55); }
-      38%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.7); }
+    @keyframes s1RingBtn {
+      0%, 17% { opacity: 0; transform: translate(-50%,-50%) scale(0.3); }
+      21% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.55); }
+      33%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.7); }
     }
-    @keyframes s1Sel1 { 0%,24%{background:transparent} 28%,90%{background:#DBEAFE} 100%{background:transparent} }
-    @keyframes s1Sel2 { 0%,34%{background:transparent} 38%,90%{background:#DBEAFE} 100%{background:transparent} }
-    @keyframes s1Sel3 { 0%,44%{background:transparent} 48%,90%{background:#DBEAFE} 100%{background:transparent} }
-    @keyframes s1Sel4 { 0%,54%{background:transparent} 58%,90%{background:#DBEAFE} 100%{background:transparent} }
-    @keyframes s1Sel5 { 0%,64%{background:transparent} 68%,90%{background:#DBEAFE} 100%{background:transparent} }
+    @keyframes s1Trigger {
+      0%, 18% { background: #FFFFFF; border-color: #CBD5E1; color: #334155; }
+      22%, 52% { background: #E8F7F8; border-color: #00A8B5; color: #007F8A; }
+      56%, 90% { background: #ECFDF5; border-color: #10B981; color: #047857; }
+      96%, 100% { background: #FFFFFF; border-color: #CBD5E1; color: #334155; }
+    }
+    @keyframes s1Menu {
+      0%, 21% { opacity: 0; transform: translateY(-4px) scale(0.94); }
+      27%, 90% { opacity: 1; transform: translateY(0) scale(1); }
+      96%, 100% { opacity: 0; transform: translateY(-3px) scale(0.95); }
+    }
+    @keyframes s1Item {
+      0%, 38% { background: #F1F5F9; color: #0F172A; }
+      42%, 50% { background: #00A8B5; color: #FFFFFF; }
+      53%, 90% { background: #10B981; color: #FFFFFF; }
+      96%, 100% { background: #F1F5F9; color: #0F172A; }
+    }
+    @keyframes s1RingMenu {
+      0%, 50% { opacity: 0; transform: translate(-50%,-50%) scale(0.3); }
+      54% { opacity: 0.95; transform: translate(-50%,-50%) scale(0.55); }
+      68%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(1.7); }
+    }
     @keyframes s1Badge {
-      0%, 28% { opacity: 0; transform: translateY(8px); }
-      38%, 92% { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; }
+      0%, 52% { opacity: 0; transform: translateY(6px); }
+      59%, 90% { opacity: 1; transform: translateY(0); }
+      96%, 100% { opacity: 0; }
     }
 
-    /* Scene 2 Animations: Copy Ctrl+C */
+    /* Scene 2 Animations: 數據由右上角「複製」直接飛入剪貼簿 (2.8s) */
     .copy-layout {
-      display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; gap: 14px;
+      display: grid; grid-template-columns: 1fr 90px 1fr; align-items: center; gap: 12px;
       width: 100%; max-width: 680px; padding: 0 10px;
     }
-    .copy-center { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .copy-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #00A8B5; font-weight: 900; }
+    .copy-arrow-h { font-size: 1.9rem; line-height: 1; }
+    .copy-arrow-v { display: none; font-size: 1.35rem; line-height: 1; }
+    .copy-arrow-lbl { font-size: 0.72rem; color: #0F766E; font-weight: 800; text-align: center; }
     .clipboard-card {
       width: 100%; background: #FFFFFF; border: 2px dashed #94A3B8; border-radius: 14px;
-      padding: 16px 12px; text-align: center; transition: all 0.25s ease;
+      padding: 16px 12px; text-align: center;
     }
     .clipboard-icon { font-size: 2rem; line-height: 1; margin-bottom: 6px; }
-    .clipboard-text { font-size: 0.82rem; font-weight: 800; color: #334155; }
+    .clipboard-text { font-size: 0.84rem; font-weight: 800; color: #334155; }
     .clipboard-sub { font-size: 0.72rem; color: #64748B; margin-top: 3px; }
     .fly-chip {
-      position: absolute; left: 30%; top: 44%; background: #00A8B5; color: #FFFFFF;
-      font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px;
-      box-shadow: 0 6px 14px rgba(0,168,181,0.35); opacity: 0; pointer-events: none; z-index: 12;
+      position: absolute; left: 34%; top: 38%; background: #10B981; color: #FFFFFF;
+      font-size: 0.74rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(16,185,129,0.38); opacity: 0; pointer-events: none; z-index: 16;
       white-space: nowrap;
     }
-    #scene-2.active .s2-key { animation: s2Key 2.8s infinite; }
     #scene-2.active .s2-fly { animation: s2Fly 2.8s infinite; }
     #scene-2.active .s2-clip { animation: s2Clip 2.8s infinite; }
     #scene-2.active .s2-done { animation: s2Done 2.8s infinite; }
-    @keyframes s2Key {
-      0%, 14% { transform: translateY(0); background: #FFFFFF; border-color: #94A3B8; color: #0F172A; }
-      22%, 44% { transform: translateY(2px); background: #00A8B5; border-color: #007F8A; color: #FFFFFF; }
-      52%, 100% { transform: translateY(0); background: #FFFFFF; border-color: #94A3B8; color: #0F172A; }
+    #scene-2.active .s2-pill { animation: s2Pill 2.8s infinite; }
+    @keyframes s2Pill {
+      0%, 10% { transform: scale(1); }
+      20%, 34% { transform: scale(1.1); }
+      45%, 100% { transform: scale(1); }
     }
     @keyframes s2Fly {
-      0%, 30% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); left: 26%; top: 50%; }
-      38% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); left: 30%; top: 42%; }
-      68% { opacity: 1; transform: translate(-50%, -50%) scale(1); left: 74%; top: 42%; }
-      74%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); left: 78%; top: 50%; }
+      0%, 18% { opacity: 0; transform: translate(-50%, -50%) scale(0.75); left: 34%; top: 35%; }
+      26% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); left: 38%; top: 36%; }
+      62% { opacity: 1; transform: translate(-50%, -50%) scale(1); left: 73%; top: 44%; }
+      70%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); left: 76%; top: 49%; }
     }
     @keyframes s2Clip {
-      0%, 66% { border-color: #94A3B8; background: #FFFFFF; transform: scale(1); }
-      72%, 94% { border-color: #10B981; background: #ECFDF5; transform: scale(1.03); }
+      0%, 60% { border-color: #94A3B8; background: #FFFFFF; transform: scale(1); }
+      68%, 94% { border-color: #10B981; background: #ECFDF5; transform: scale(1.03); }
       100% { border-color: #94A3B8; background: #FFFFFF; transform: scale(1); }
     }
     @keyframes s2Done {
-      0%, 66% { opacity: 0; transform: translateY(6px); }
-      74%, 94% { opacity: 1; transform: translateY(0); }
+      0%, 60% { opacity: 0; transform: translateY(6px); }
+      68%, 94% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; }
     }
 
@@ -471,6 +510,11 @@
     }
     .mini-map svg { width: 100%; height: 150px; background: #F8FAFC; border-radius: 8px; border: 1px solid #E2E8F0; }
     .track-draw { stroke-dasharray: 420; stroke-dashoffset: 420; }
+    @keyframes s2Key {
+      0%, 14% { transform: translateY(0); background: #FFFFFF; border-color: #94A3B8; color: #0F172A; }
+      22%, 44% { transform: translateY(2px); background: #00A8B5; border-color: #007F8A; color: #FFFFFF; }
+      52%, 100% { transform: translateY(0); background: #FFFFFF; border-color: #94A3B8; color: #0F172A; }
+    }
     #scene-3.active .s3-key { animation: s2Key 3.4s infinite; }
     #scene-3.active .s3-l1 { animation: s3Line 3.4s infinite 0.55s; }
     #scene-3.active .s3-l2 { animation: s3Line 3.4s infinite 0.72s; }
@@ -561,10 +605,17 @@
       .modal-body { padding: 14px; }
       .guide-tips { grid-template-columns: 1fr; }
       .copy-layout { grid-template-columns: 1fr; gap: 8px; }
-      .copy-center { flex-direction: row; }
+      .copy-center { flex-direction: row; gap: 8px; }
+      .copy-arrow-h { display: none; }
+      .copy-arrow-v { display: inline-block; }
       .paste-layout { grid-template-columns: 1fr; }
-      .anim-stage { aspect-ratio: auto; min-height: 330px; }
-      .spike-mock { grid-template-columns: 44% 56%; }
+      .anim-stage { aspect-ratio: auto; min-height: 380px; }
+      .spike-mock { grid-template-columns: 1fr; grid-template-rows: 26px auto 1fr; }
+      .spike-left { border-right: none; border-bottom: 1px solid #E2E8F0; border-radius: 0; padding: 8px 10px; gap: 6px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .spike-left .spike-cat { display: none; }
+      .spike-right { border-radius: 0 0 10px 10px; padding: 12px 10px 16px; min-height: 220px; }
+      .clipboard-card { padding: 11px 10px; }
+      .clipboard-icon { font-size: 1.55rem; margin-bottom: 3px; }
       .mini-map svg { height: 110px; }
       .pb-area { min-height: 76px; }
       .modal-foot { padding: 12px 14px; }
@@ -653,39 +704,6 @@
           <button type="button" class="btn btn-ghost" id="btn-clear">清空資料</button>
         </div>
 
-        <details>
-          <summary>查看 SPIKE 紀錄積木寫法</summary>
-          <pre id="spike-code">// 【左邊：畫圖用，不須理解】
-當程序啟動時
-  刪除 [table] 的全部項目
-  [A+B] 將相對位置設置為 (0)
-  將偏航角設為 0
-  將 ([偏航] 角度) 加入 [table]
-  將 [下次紀錄] 設為 (0.22)
-  重複執行直到 &lt;(計時器) &gt; (50)&gt;
-    將 [圈數] 設為 ([絕對值] (((A 相對位置) - (B 相對位置)) / (720)))
-    如果 &lt;(圈數) &gt; (下次紀錄)&gt; 那麼
-      將 ([偏航] 角度) 加入 [table]
-      將 [下次紀錄] 增加 (0.22)
-  停止運動
-
-// 【右上：副程式】
-定義 PD雙循 (速度) (P) (D)
-  將 [誤差] 設為 (([C] 反射光) - ([D] 反射光))
-  將 [變化量] 設為 (((誤差) * (P)) + (((誤差) - (上次誤差)) * (D)))
-  以 ((速度) + (變化量)) ((速度) - (變化量)) % 的速度開始移動
-  將 [上次誤差] 設為 (誤差)
-
-// 【右下：正常循跡用（超級慢速）】
-當程序啟動時
-  將運轉電機設置為 [A+B]
-  將電機旋轉一圈設置為 (17.5) [厘米]
-  將 [上次誤差] 設為 (0)
-  重置計時器
-  重複執行直到 &lt;(計時器) &gt; (50)&gt;
-    PD雙循 (10) (0.8) (0.6)
-  停止運動</pre>
-        </details>
       </aside>
 
       <section class="panel">
@@ -746,7 +764,7 @@
         <!-- Step 1 -->
         <div class="step-pane active" id="step-pane-1">
           <p class="guide-lead">
-            請先在 <strong>LEGO SPIKE App</strong> 照著下方圖片撰寫程式（左側紀錄偏航角、右側超級慢速循跡），並讓機器人沿黑線跑完 <strong>50 秒</strong>（提前抵達終點可直接按停止）。
+            請先在 <strong>LEGO SPIKE App</strong> 照著下方圖片撰寫程式（左側紀錄偏航角、右側超級慢速循跡）。<strong>機器人抵達終點時，請自己按下停止鍵結束程式</strong>；程式內寫 <code>計時器 &gt; 50</code> 只是為了預留充足時間，<strong>並非</strong>要讓機器人跑滿 50 秒。
           </p>
           <div class="prog-frame" id="prog-frame" title="點選放大檢視積木細節">
             <img id="guide-prog-img" src="" alt="SPIKE Prime 地圖重建探路程式積木圖" />
@@ -762,8 +780,8 @@
               右下「正常循跡用」起跑前務必歸零；<code>變化量</code> 與範例三、四的 <code>修正量</code> 功能相同。
             </div>
             <div class="gtip">
-              <strong>③ 用超級慢速跑</strong>
-              建議先用 <code>PD雙循 10 0.8 0.6</code> 減少打滑，圖中取樣間隔 <code>0.22</code> 圈已與本頁預設同步。
+              <strong>③ 慢速跑・終點手動停止</strong>
+              建議先用 <code>PD雙循 10 0.8 0.6</code> 減少打滑，間隔 <code>0.22</code> 圈已同步；<strong>抵達終點請自行按停止</strong>。
             </div>
           </div>
         </div>
@@ -771,7 +789,7 @@
         <!-- Step 2 -->
         <div class="step-pane" id="step-pane-2">
           <p class="guide-lead">
-            跑完後，照著下方動畫把 <strong>LEGO SPIKE</strong> 的 <code>table</code> 表單數據直接複製並貼到左側輸入框：
+            抵達終點按下停止後，照著下方動畫從 <strong>LEGO SPIKE</strong> 變數小視窗的<strong>表單右上角</strong>選擇「複製」，再貼到左側輸入框：
           </p>
 
           <div class="anim-stage" id="anim-stage">
@@ -791,7 +809,7 @@
                     <span class="fake-chk s0-chk" style="position:relative;overflow:visible;">
                       <span class="s0-chk-mark" style="opacity:0;">✓</span>
                       <span class="click-ring s0-ring" style="left:50%;top:50%;"></span>
-                      <svg class="anim-cursor s0-cursor" style="left:118px;top:54px;" viewBox="0 0 24 24" aria-hidden="true">
+                      <svg class="anim-cursor s0-cursor" style="left:96px;top:48px;" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M4 2 L4 20 L9 15 L12.5 22 L15 20.8 L11.5 14 L18 14 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
                       </svg>
                     </span>
@@ -800,7 +818,10 @@
                 </div>
                 <div class="spike-right">
                   <div class="table-widget s0-table">
-                    <div class="tw-head"><span>table</span><span>長度 74</span></div>
+                    <div class="tw-head">
+                      <span class="tw-title"><i class="tw-title-dot"></i>table</span>
+                      <span class="tw-copy-trigger hint" title="表單右上角複製選單">⋮</span>
+                    </div>
                     <div class="tw-body">
                       <div class="tw-row"><span class="tw-idx">1</span><span class="tw-val">90</span></div>
                       <div class="tw-row"><span class="tw-idx">2</span><span class="tw-val">90</span></div>
@@ -808,13 +829,13 @@
                       <div class="tw-row"><span class="tw-idx">4</span><span class="tw-val">126</span></div>
                       <div class="tw-row"><span class="tw-idx">5</span><span class="tw-val">144</span></div>
                     </div>
-                    <div class="tw-foot">＋ 顯示於舞台</div>
+                    <div class="tw-foot">長度 74｜變數小視窗</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Scene 1: Drag-select table data -->
+            <!-- Scene 1: Click top-right corner menu of the list window -> Copy -->
             <div class="anim-scene" id="scene-1">
               <div class="spike-mock">
                 <div class="spike-topbar">
@@ -827,58 +848,67 @@
                     <span class="fake-chk" style="background:#00A8B5;border-color:#007F8A;">✓</span>
                     <span class="list-pill">table</span>
                   </div>
-                  <div style="margin-top:8px;font-size:0.72rem;color:#64748B;font-weight:700;line-height:1.45;">
-                    跑完 50 秒後，<br/>所有偏航角都在<br/>右側表單內！
+                  <div style="font-size:0.72rem;color:#475569;font-weight:700;line-height:1.45;">
+                    抵達終點按停止後，<br/>所有偏航角都在表單內<br/><span style="color:#007F8A;">點右上角選「複製」！</span>
                   </div>
                 </div>
                 <div class="spike-right">
                   <div class="table-widget">
-                    <div class="tw-head"><span>table</span><span>長度 74</span></div>
-                    <div class="tw-body">
-                      <div class="tw-row s1-r1"><span class="tw-idx">1</span><span class="tw-val">90</span></div>
-                      <div class="tw-row s1-r2"><span class="tw-idx">2</span><span class="tw-val">90</span></div>
-                      <div class="tw-row s1-r3"><span class="tw-idx">3</span><span class="tw-val">108</span></div>
-                      <div class="tw-row s1-r4"><span class="tw-idx">4</span><span class="tw-val">126</span></div>
-                      <div class="tw-row s1-r5"><span class="tw-idx">5</span><span class="tw-val">144</span></div>
-                      <span class="click-ring s1-ring" style="left:64%;top:11%;"></span>
-                      <svg class="anim-cursor s1-cursor" style="left:26%;top:6%;" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 2 L4 20 L9 15 L12.5 22 L15 20.8 L11.5 14 L18 14 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
-                      </svg>
+                    <div class="tw-head">
+                      <span class="tw-title"><i class="tw-title-dot"></i>table</span>
+                      <span class="tw-copy-trigger s1-trigger">⋮
+                        <span class="click-ring s1-ring-btn" style="left:13px;top:12px;"></span>
+                        <span class="tw-copy-menu s1-menu">
+                          <span class="tw-copy-item s1-item">⧉ 複製</span>
+                        </span>
+                        <span class="click-ring green s1-ring-menu" style="left:-14px;top:44px;"></span>
+                        <svg class="anim-cursor s1-cursor" style="left:-46px;top:96px;" viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M4 2 L4 20 L9 15 L12.5 22 L15 20.8 L11.5 14 L18 14 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
                     </div>
-                    <div class="tw-foot">或點表單後按 Ctrl + A</div>
+                    <div class="tw-body">
+                      <div class="tw-row"><span class="tw-idx">1</span><span class="tw-val">90</span></div>
+                      <div class="tw-row"><span class="tw-idx">2</span><span class="tw-val">90</span></div>
+                      <div class="tw-row"><span class="tw-idx">3</span><span class="tw-val">108</span></div>
+                      <div class="tw-row"><span class="tw-idx">4</span><span class="tw-val">126</span></div>
+                      <div class="tw-row"><span class="tw-idx">5</span><span class="tw-val">144</span></div>
+                    </div>
+                    <div class="tw-foot">長度 74｜抵達終點請按停止</div>
                   </div>
-                  <div class="float-badge teal s1-badge" style="right:10px;top:10px;">拖曳反白選取全部！</div>
+                  <div class="float-badge green s1-badge" style="right:10px;bottom:8px;">✓ 已複製全部數據！</div>
                 </div>
               </div>
             </div>
 
-            <!-- Scene 2: Copy Ctrl+C -->
+            <!-- Scene 2: Data sent straight to clipboard -->
             <div class="anim-scene" id="scene-2">
               <div class="copy-layout">
                 <div class="table-widget" style="margin:0 auto;">
-                  <div class="tw-head"><span>table</span><span>已反白</span></div>
-                  <div class="tw-body">
-                    <div class="tw-row sel"><span class="tw-idx">1</span><span class="tw-val">90</span></div>
-                    <div class="tw-row sel"><span class="tw-idx">2</span><span class="tw-val">90</span></div>
-                    <div class="tw-row sel"><span class="tw-idx">3</span><span class="tw-val">108</span></div>
-                    <div class="tw-row sel"><span class="tw-idx">4</span><span class="tw-val">126</span></div>
-                    <div class="tw-row sel"><span class="tw-idx">5</span><span class="tw-val">144</span></div>
+                  <div class="tw-head">
+                    <span class="tw-title"><i class="tw-title-dot"></i>table</span>
+                    <span class="tw-copied-pill s2-pill">✓ 複製</span>
                   </div>
+                  <div class="tw-body">
+                    <div class="tw-row"><span class="tw-idx">1</span><span class="tw-val">90</span></div>
+                    <div class="tw-row"><span class="tw-idx">2</span><span class="tw-val">90</span></div>
+                    <div class="tw-row"><span class="tw-idx">3</span><span class="tw-val">108</span></div>
+                    <div class="tw-row"><span class="tw-idx">4</span><span class="tw-val">126</span></div>
+                    <div class="tw-row"><span class="tw-idx">5</span><span class="tw-val">144</span></div>
+                  </div>
+                  <div class="tw-foot">免手動反白選取</div>
                 </div>
 
                 <div class="copy-center">
-                  <div class="key-combo">
-                    <span class="keycap s2-key">Ctrl</span>
-                    <span style="font-weight:800;color:#64748B;">+</span>
-                    <span class="keycap s2-key">C</span>
-                  </div>
-                  <span style="font-size:0.72rem;color:#64748B;font-weight:700;text-align:center;">Mac：⌘ + C<br/>或右鍵 → 複製</span>
+                  <span class="copy-arrow-h" aria-hidden="true">➜</span>
+                  <span class="copy-arrow-v" aria-hidden="true">⬇</span>
+                  <span class="copy-arrow-lbl">整張複製</span>
                 </div>
 
                 <div class="clipboard-card s2-clip">
                   <div class="clipboard-icon">📋</div>
                   <div class="clipboard-text">剪貼簿</div>
-                  <div class="clipboard-sub">等待複製數據…</div>
+                  <div class="clipboard-sub">等待表單數據…</div>
                   <div class="float-badge green s2-done" style="position:static;display:inline-block;margin-top:8px;">✓ 已複製 74 筆</div>
                 </div>
               </div>
@@ -902,7 +932,7 @@
                     <span class="keycap s3-key" style="font-size:0.78rem;padding:4px 10px;">Ctrl</span>
                     <span style="font-weight:800;color:#64748B;font-size:0.8rem;">+</span>
                     <span class="keycap s3-key" style="font-size:0.78rem;padding:4px 10px;">V</span>
-                    <span style="font-size:0.72rem;color:#64748B;font-weight:700;">直接貼上</span>
+                    <span style="font-size:0.72rem;color:#64748B;font-weight:700;">Mac：⌘+V｜手機：長按貼上</span>
                   </div>
                 </div>
 
@@ -926,8 +956,8 @@
           <div class="anim-controls">
             <div class="scene-pills" role="group" aria-label="動畫步驟切換">
               <button type="button" class="scene-pill active" data-scene="0">① 勾選表單</button>
-              <button type="button" class="scene-pill" data-scene="1">② 選取數據</button>
-              <button type="button" class="scene-pill" data-scene="2">③ Ctrl+C 複製</button>
+              <button type="button" class="scene-pill" data-scene="1">② 右上角選複製</button>
+              <button type="button" class="scene-pill" data-scene="2">③ 已存剪貼簿</button>
               <button type="button" class="scene-pill" data-scene="3">④ 貼上畫圖</button>
             </div>
             <div class="anim-btns">
@@ -937,7 +967,7 @@
           </div>
 
           <div class="anim-fallback-note">
-            💡 <strong>小提醒</strong>：如果貼上的數據含有左側序號欄（例如 <code>1&nbsp;&nbsp;90</code>、<code>2&nbsp;&nbsp;108</code>），本網頁會<strong>自動忽略序號欄</strong>直接取用角度；若你的 SPIKE App 版本無法一次拖曳整張 <code>table</code>，也可改用官方 App 的「折線圖」匯出 CSV 或 Python 主控台 <code>print()</code> 後複製。
+            💡 <strong>小提醒</strong>：如果貼上的數據含有左側序號欄（例如 <code>1&nbsp;&nbsp;90</code>、<code>2&nbsp;&nbsp;108</code>），本網頁會<strong>自動忽略序號欄</strong>直接取用角度。若你的裝置版本介面位置略有不同、沒看到表單右上角的「複製」，也可以改用全選複製，或透過官方 App 的「折線圖」匯出 CSV。
           </div>
         </div>
       </div>
@@ -1382,10 +1412,10 @@
     guideProgImg.src = GUIDE_PROGRAM_IMG;
 
     const ANIM_SCENES = [
-      { dur: 3000, html: '① 到左側橘色「變數與清單」區，把 <code>table</code> 左邊方塊打勾，讓表單顯示在舞台上' },
-      { dur: 3400, html: '② 用滑鼠從第 1 筆往下拖曳反白（或點一下表單後按 <code>Ctrl + A</code>），選取全部數據' },
-      { dur: 2800, html: '③ 按下 <code>Ctrl + C</code>（Mac：<code>⌘ + C</code>）或右鍵「複製」，把整排偏航角複製起來' },
-      { dur: 3400, html: '④ 回到本網頁左側輸入框，按 <code>Ctrl + V</code> 貼上，2D 路線就會自動畫出來！' },
+      { dur: 3200, html: '① 到左側橘色「變數與清單」區把 <code>table</code> 打勾，開啟右側的變數小視窗' },
+      { dur: 4000, html: '② 抵達終點按停止後，點開 <code>table</code> 表單<strong>右上角</strong>，選擇「<code>複製</code>」' },
+      { dur: 2800, html: '③ 整張表單的偏航角數據會直接存進<strong>剪貼簿</strong>，不需要手動拖曳反白' },
+      { dur: 3400, html: '④ 回到本網頁左側輸入框按 <code>Ctrl + V</code>（手機長按貼上），2D 路線自動繪製完成！' },
     ];
 
     let curStep = 1;
