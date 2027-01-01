@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00A8B5" />
+  <title>程式範例｜SPIKE 機器人實驗室</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #F4F7FB;
+      --surface: #FFFFFF;
+      --preview-bg: #EEF2F6;
+      --border: #E2E8F0;
+      --navy: #0F172A;
+      --text: #1E293B;
+      --muted: #64748B;
+      --teal: #00A8B5;
+      --teal-dark: #008B96;
+      --teal-soft: #E8F7F8;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+    .navbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.16rem;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      padding: 8px 12px;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .nav-link:hover { background: #F1F5F9; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1.5px solid var(--teal);
+      background: var(--teal-soft);
+      color: #0B4E56;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 52px;
+      flex: 1;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(112deg, #0D1E35 0%, #093547 56%, #046777 100%);
+      padding: 36px 42px;
+      box-shadow: 0 16px 36px rgba(9, 43, 58, 0.14);
+      margin-bottom: 24px;
+      min-height: 158px;
+      display: flex;
+      align-items: center;
+    }
+    .hero-copy { position: relative; z-index: 2; max-width: 560px; }
+    .hero-copy h1 { color: #FFFFFF; font-size: clamp(1.75rem, 3.2vw, 2.3rem); font-weight: 800; margin-bottom: 8px; }
+    .hero-copy p { color: #D2E4EA; font-size: 0.98rem; }
+    .hero-art { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: 45%; pointer-events: none; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .sidebar-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+    .menu-item:hover {
+      border-color: #9EDCE1;
+      background: #F8FCFC;
+    }
+    .menu-item.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--navy);
+      box-shadow: inset 4px 0 0 var(--teal);
+    }
+    .menu-chevron {
+      color: var(--teal);
+      font-size: 1.1rem;
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .menu-item.active .menu-chevron { opacity: 1; }
+
+    .detail-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .detail-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .cat-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .preview-box {
+      background: var(--preview-bg);
+      border: 2px dashed #CBD5E1;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      max-height: 520px;
+      cursor: zoom-in;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .preview-box:hover { border-color: var(--teal); }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 486px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      display: block;
+    }
+
+    .detail-bottom {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .notes-area { flex: 1; min-width: 240px; }
+    .notes-label { font-size: 0.96rem; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .notes-text { font-size: 0.94rem; color: #475569; line-height: 1.65; }
+    .btn-row { display: flex; gap: 10px; flex-shrink: 0; }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-outline {
+      background: #FFFFFF;
+      border: 1.5px solid var(--teal);
+      color: var(--teal-dark);
+    }
+    .btn-outline:hover { background: var(--teal-soft); }
+    .btn-solid {
+      background: var(--teal);
+      border: 1.5px solid var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-solid:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+
+    /* Fullscreen Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.84);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-title { font-weight: 700; font-size: 1rem; }
+    .lb-controls { display: flex; align-items: center; gap: 8px; }
+    .lb-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.10);
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.22); }
+    .lb-btn.close { background: #EF4444; border-color: #EF4444; }
+    .lb-body {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lb-body img {
+      background: #FFFFFF;
+      border-radius: 10px;
+      transform-origin: top center;
+      transition: width 0.14s ease;
+      max-width: none;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #F8FAFC;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .menu-list { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 28px 22px; min-height: 130px; }
+      .hero-art { opacity: 0.22; max-width: 75%; }
+    }
+    @media (max-width: 560px) {
+      .nav-inner { padding: 10px 14px; }
+      .menu-list { grid-template-columns: 1fr; }
+      main { padding: 18px 14px 40px; }
+      .panel { padding: 18px; }
+      .preview-box { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <svg class="logo-svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <line x1="22" y1="20" x2="18" y2="10" stroke="#00A8B5" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="17" cy="9" r="3.6" fill="#FFD21E" stroke="#0F172A" stroke-width="2.2"/>
+  <line x1="42" y1="20" x2="46" y2="10" stroke="#00A8B5" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="47" cy="9" r="3.6" fill="#FFD21E" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="4" y="30" width="8" height="14" rx="3.5" fill="#FFD21E" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="52" y="30" width="8" height="14" rx="3.5" fill="#FFD21E" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="11" y="19" width="42" height="34" rx="10" fill="#00A8B5" stroke="#0F172A" stroke-width="2.8"/>
+  <rect x="18" y="27" width="28" height="18" rx="6" fill="#0F2A3E"/>
+  <circle cx="26" cy="36" r="5" fill="#FFFFFF"/><circle cx="26" cy="36" r="2.3" fill="#0F172A"/>
+  <circle cx="38" cy="36" r="5" fill="#FFFFFF"/><circle cx="38" cy="36" r="2.3" fill="#0F172A"/>
+</svg>
+        <span>SPIKE 機器人實驗室</span>
+      </a>
+      <nav class="nav-actions" aria-label="頁面導覽">
+        <a class="nav-link" href="./index.html">返回首頁</a>
+        <a class="nav-btn" href="./map-builder.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/>
+  <path d="M8.5 18H11a3 3 0 0 0 3-3V9a3 3 0 0 1 1.5-2.6"/>
+</svg><span>地圖重建</span></a>
+        <a class="nav-btn active" href="./examples.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/>
+</svg><span>程式範例</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>程式範例</h1>
+        <p>點選左側清單，查看積木截圖與重點說明</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+  <!-- Subtle brick dot tiles -->
+  <g fill="#7EE3EC" fill-opacity="0.16" stroke="#7EE3EC" stroke-opacity="0.22" stroke-width="1.4">
+    <rect x="28" y="24" width="66" height="44" rx="6"/>
+    <circle cx="41" cy="38" r="4.5"/><circle cx="55" cy="38" r="4.5"/><circle cx="69" cy="38" r="4.5"/><circle cx="83" cy="38" r="4.5"/>
+    <circle cx="41" cy="54" r="4.5"/><circle cx="55" cy="54" r="4.5"/><circle cx="69" cy="54" r="4.5"/><circle cx="83" cy="54" r="4.5"/>
+    <rect x="2" y="138" width="38" height="38" rx="5"/>
+    <circle cx="14" cy="150" r="4"/><circle cx="28" cy="150" r="4"/><circle cx="14" cy="164" r="4"/><circle cx="28" cy="164" r="4"/>
+    <rect x="336" y="142" width="32" height="96" rx="5"/>
+    <rect x="294" y="186" width="46" height="52" rx="5"/>
+    <circle cx="308" cy="200" r="4.2"/><circle cx="325" cy="200" r="4.2"/>
+    <circle cx="308" cy="220" r="4.2"/><circle cx="325" cy="220" r="4.2"/>
+    <circle cx="352" cy="158" r="4.2"/><circle cx="352" cy="176" r="4.2"/><circle cx="352" cy="194" r="4.2"/><circle cx="352" cy="212" r="4.2"/><circle cx="352" cy="228" r="4.2"/>
+  </g>
+  <!-- Curved black track line -->
+  <path d="M 118 266 C 122 140, 210 64, 424 56" stroke="#061423" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 118 266 C 122 140, 210 64, 424 56" stroke="#00C4D1" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+  <!-- Top-down yellow & teal SPIKE robot following the curve -->
+  <g transform="translate(216,128) rotate(-42)">
+    <!-- Motion arcs -->
+    <path d="M -68 -24 A 72 72 0 0 0 -68 24" stroke="#42D3DE" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M -78 -16 A 84 84 0 0 0 -78 16" stroke="#42D3DE" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+    <path d="M -18 56 A 48 48 0 0 0 22 56" stroke="#42D3DE" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Sensor cable / bar -->
+    <line x1="-18" y1="-58" x2="18" y2="-58" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="-18" cy="-58" r="5.5" fill="#00A8B5" stroke="#0F172A" stroke-width="2.4"/>
+    <circle cx="0" cy="-58" r="5.5" fill="#00C4D1" stroke="#0F172A" stroke-width="2.4"/>
+    <circle cx="18" cy="-58" r="5.5" fill="#00A8B5" stroke="#0F172A" stroke-width="2.4"/>
+    <!-- Wheels -->
+    <rect x="-54" y="-26" width="18" height="52" rx="6" fill="#0F2A3E" stroke="#42D3DE" stroke-width="2"/>
+    <rect x="36" y="-26" width="18" height="52" rx="6" fill="#0F2A3E" stroke="#42D3DE" stroke-width="2"/>
+    <!-- Chassis -->
+    <rect x="-38" y="-44" width="76" height="88" rx="14" fill="#FFD21E" stroke="#0F172A" stroke-width="3.2"/>
+    <rect x="-38" y="20" width="76" height="24" rx="10" fill="#00A8B5" stroke="#0F172A" stroke-width="3.2"/>
+    <circle cx="-22" cy="-28" r="4.5" fill="#FFF3B0" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="22" cy="-28" r="4.5" fill="#FFF3B0" stroke="#0F172A" stroke-width="2"/>
+    <circle cx="0" cy="31" r="10.5" fill="#FFD21E" stroke="#0F172A" stroke-width="2.6"/>
+  </g>
+</svg>
+    </section>
+
+    <div class="layout">
+      <aside class="panel" aria-label="範例目錄">
+        <h2 class="sidebar-title">範例目錄</h2>
+        <div class="menu-list" id="menu-list"></div>
+      </aside>
+
+      <section class="panel" aria-live="polite">
+        <div class="detail-head">
+          <h2 class="detail-title" id="detail-title"></h2>
+          <span class="cat-badge" id="detail-badge"></span>
+        </div>
+
+        <div class="preview-box" id="preview-box" title="點選放大檢視積木圖">
+          <img id="detail-img" src="" alt="" />
+        </div>
+
+        <div class="detail-bottom">
+          <div class="notes-area">
+            <div class="notes-label">重點說明</div>
+            <p class="notes-text" id="detail-note"></p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="btn-zoom">放大圖片</button>
+            <button type="button" class="btn btn-solid" id="btn-copy">複製筆記</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視積木圖">
+    <div class="lb-bar">
+      <div class="lb-title" id="lb-title"></div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lb-out">−</button>
+        <span id="lb-zoom-label" style="min-width:52px;text-align:center;font-size:0.88rem;font-weight:700;">100%</span>
+        <button type="button" class="lb-btn" id="lb-in">＋</button>
+        <button type="button" class="lb-btn" id="lb-fit">適合寬度</button>
+        <button type="button" class="lb-btn close" id="lb-close">關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-body" id="lb-body">
+      <img id="lb-img" src="" alt="" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已複製筆記！</div>
+
+  <footer>SPIKE 機器人實驗室 · 學生自主練習入口</footer>
+
+  <script>
+    // =========================================================================
+    // 【設定區】以後想改範例文字、圖片或新增範例，直接編輯這個陣列即可！
+    // 注意：label 是左側按鈕顯示名稱，image 記得放進 images/ 資料夾並同步更新 sw.js
+    // =========================================================================
+    const EXAMPLES = [
+      {
+        id: 'motor-error',
+        label: '確認馬達誤差',
+        fullTitle: '範例一｜確認馬達誤差',
+        badge: '馬達測試',
+        badgeBg: '#E0F4F6',
+        badgeFg: '#007F8A',
+        image: './images/example_1_motor_error.png',
+        note: '起跑前將 E、F 馬達相對位置歸零，以 90% 速度直走 5 秒。左輪因背對背安裝乘上 -1，比對「左輪」與「右輪」數值差即可判斷馬達或輪胎阻力誤差。',
+        copyText: `【確認馬達誤差】
+起跑前將 E、F 馬達相對位置歸零，以 90% 速度直走 5 秒；左輪乘上 -1 後比對兩輪差值。
+
+當程序啟動時
+  將運動速度設置為 (50) %
+  將運轉電機設置為 [E+F]
+  將電機旋轉一圈設置為 (17.5) [厘米]
+  [E] 將相對位置設置為 (0)
+  [F] 將相對位置設置為 (0)
+  重置計時器
+  重複執行直到 <(計時器) > (5)>
+    以 (90) (90) % 的速度開始移動
+  將 [左輪] 設為 (([E] 相對位置) * (-1))
+  將 [右輪] 設為 ([F] 相對位置)
+  停止運動`
+      },
+      {
+        id: 'obstacle-avoid',
+        label: '避障程式',
+        fullTitle: '範例二｜避障程式',
+        badge: '避障控制',
+        badgeBg: '#E0F2FE',
+        badgeFg: '#0369A1',
+        image: './images/example_2_obstacle_avoid.png',
+        note: '透過陀螺儀偏航角度做 P 控制直走，A 埠距離感測器偵測 15 公分內有障礙物，即依序以 45° 與 -45° 繞行 10 秒。P 建議 0.2～2、速度不超過 95。',
+        copyText: `【避障程式】
+透過陀螺儀偏航角度做 P 控制直走，遇到 15 cm 內障礙物時依序往 45° 與 -45° 繞行 10 秒。
+
+當程序啟動時
+  將運轉電機設置為 [A+B]
+  將電機旋轉一圈設置為 (17.5) [厘米]
+  將 [P] 設為 (0.7)          // 介於 0.2 到 2 之間
+  將 [速度] 設為 (95)        // 不要超過 95
+  重複執行
+    重複執行直到 <距離感測器 [A] 是否 [近於] (15) [厘米] ?>
+      偏航 (0)
+    重置計時器
+    重複執行直到 <(計時器) > (10)>
+      偏航 (45)
+    重複執行直到 <距離感測器 [A] 是否 [近於] (15) [厘米] ?>
+      偏航 (0)
+    重置計時器
+    重複執行直到 <(計時器) > (10)>
+      偏航 (-45)
+
+定義 偏航 (目標角度)
+  將 [誤差] 設為 (((目標角度) - ([偏航] 角度)) * (P))
+  以 ((速度) + (誤差)) ((速度) - (誤差)) % 的速度開始移動`
+      },
+      {
+        id: 'pd-dual',
+        label: 'PD雙循',
+        fullTitle: '範例三｜PD雙循',
+        badge: '雙顏感循線',
+        badgeBg: '#FEF3C7',
+        badgeFg: '#B45309',
+        image: './images/example_3_pd_dual.png',
+        note: '讀取內圈 C、D 兩顆顏感反射光差值，以「誤差 × P ＋ (誤差 − 上次誤差) × D」算出「修正量」控制左右輪速。建議於起跑前補上「上次誤差設為 0」。',
+        copyText: `【PD雙循】
+讀取內圈 C、D 反射光差值，以 P（現在轉向）＋ D（未來緩衝）算出「修正量」控制左右輪速。
+小提醒：起跑前建議補上「將 [上次誤差] 設為 (0)」。
+
+當程序啟動時
+  將運轉電機設置為 [A+B]
+  將電機旋轉一圈設置為 (17.5) [厘米]
+  重置計時器
+  重複執行直到 <(計時器) > (10)>
+    PD雙循 (15) (0.4) (0.2)
+  停止運動
+
+定義 PD雙循 (速度) (P) (D)
+  將 [誤差] 設為 (([C] 反射光) - ([D] 反射光))
+  將 [修正量] 設為 (((誤差) * (P)) + (((誤差) - (上次誤差)) * (D)))
+  以 ((速度) + (修正量)) ((速度) - (修正量)) % 的速度開始移動
+  將 [上次誤差] 設為 (誤差)`
+      },
+      {
+        id: 'pd-quad',
+        label: 'PD四循（加入防爆）',
+        fullTitle: '範例四｜PD四循（加入防爆）',
+        badge: '四顏感防爆',
+        badgeBg: '#FCE7F3',
+        badgeFg: '#BE185D',
+        image: './images/example_4_pd_quad.png',
+        note: '三段變速（7.6s / 4.4s / 9.4s）皆呼叫防爆副程式；外圈 E、F 小於防爆門檻（59）時強制轉向救車，直到內圈 C 或 D 小於結束門檻（78），並將上次誤差同步為 C − D。',
+        copyText: `【PD四循（加入防爆）】
+三段變速（7.6s / 4.4s / 9.4s）皆呼叫防爆；外圈 E、F 壓線時強制拉回，交棒瞬間同步 上次誤差 = C - D 避免微分暴衝。
+
+當程序啟動時
+  將運轉電機設置為 [A+B]
+  將電機旋轉一圈設置為 (17.5) [厘米]
+  將 [上次誤差] 設為 (0)
+  重置計時器
+  重複執行直到 <(計時器) > (7.6)>
+    防爆 (45) (0.6) (0.6) (59) (78)
+  重置計時器
+  重複執行直到 <(計時器) > (4.4)>
+    防爆 (35) (1) (0.6) (59) (78)
+  重置計時器
+  重複執行直到 <(計時器) > (9.4)>
+    防爆 (45) (0.8) (0.6) (59) (78)
+  停止運動
+
+定義 PD雙循 (速度) (P) (D)
+  將 [誤差] 設為 (([C] 反射光) - ([D] 反射光))
+  將 [修正量] 設為 (((誤差) * (P)) + (((誤差) - (上次誤差)) * (D)))
+  以 ((速度) + (修正量)) ((速度) - (修正量)) % 的速度開始移動
+  將 [上次誤差] 設為 (誤差)
+
+定義 防爆 (速度) (P) (D) (防爆門檻) (結束門檻)
+  如果 <([E] 反射光) < (防爆門檻)> 那麼
+    重複執行直到 <<([C] 反射光) < (結束門檻)> 或 <([D] 反射光) < (結束門檻)>>
+      以 (-5) (15) % 的速度開始移動
+    將 [上次誤差] 設為 (([C] 反射光) - ([D] 反射光))
+  否則
+    如果 <([F] 反射光) < (防爆門檻)> 那麼
+      重複執行直到 <<([C] 反射光) < (結束門檻)> 或 <([D] 反射光) < (結束門檻)>>
+        以 (15) (-5) % 的速度開始移動
+      將 [上次誤差] 設為 (([C] 反射光) - ([D] 反射光))
+    否則
+      PD雙循 (速度) (P) (D)`
+      },
+    ];
+    // =========================================================================
+
+    const menuList = document.getElementById('menu-list');
+    const detailTitle = document.getElementById('detail-title');
+    const detailBadge = document.getElementById('detail-badge');
+    const detailImg = document.getElementById('detail-img');
+    const detailNote = document.getElementById('detail-note');
+    const toast = document.getElementById('toast');
+
+    let currentIdx = 0;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function selectExample(idx, updateHash = true) {
+      currentIdx = Math.max(0, Math.min(EXAMPLES.length - 1, idx));
+      const ex = EXAMPLES[currentIdx];
+      document.querySelectorAll('.menu-item').forEach((el, i) => {
+        el.classList.toggle('active', i === currentIdx);
+        el.setAttribute('aria-current', i === currentIdx ? 'true' : 'false');
+      });
+      detailTitle.textContent = ex.fullTitle;
+      detailBadge.textContent = ex.badge;
+      detailBadge.style.background = ex.badgeBg;
+      detailBadge.style.color = ex.badgeFg;
+      detailImg.src = ex.image;
+      detailImg.alt = ex.fullTitle + ' 積木程式圖';
+      detailNote.textContent = ex.note;
+      if (updateHash) history.replaceState(null, '', '#' + ex.id);
+    }
+
+    EXAMPLES.forEach((ex, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'menu-item';
+      btn.innerHTML = `<span>${ex.label}</span><span class="menu-chevron" aria-hidden="true">›</span>`;
+      btn.addEventListener('click', () => selectExample(i));
+      menuList.appendChild(btn);
+    });
+
+    // Initial selection from URL hash if present
+    const initHash = location.hash.replace('#', '');
+    const matchIdx = EXAMPLES.findIndex((e) => e.id === initHash);
+    selectExample(matchIdx >= 0 ? matchIdx : 0, false);
+
+    // Lightbox Zoom
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbZoomLabel = document.getElementById('lb-zoom-label');
+    const lbBody = document.getElementById('lb-body');
+    let zoomPct = 100;
+
+    function applyZoom() {
+      const natW = lbImg.naturalWidth || 1200;
+      lbImg.style.width = Math.round(natW * zoomPct / 100) + 'px';
+      lbZoomLabel.textContent = zoomPct + '%';
+    }
+    function fitZoom() {
+      const natW = lbImg.naturalWidth || 1200;
+      const availW = Math.max(300, lbBody.clientWidth - 48);
+      zoomPct = Math.max(40, Math.min(180, Math.round((availW / natW) * 100)));
+      applyZoom();
+    }
+    function openLightbox() {
+      const ex = EXAMPLES[currentIdx];
+      lbTitle.textContent = ex.fullTitle;
+      lbImg.src = ex.image;
+      lbImg.alt = ex.fullTitle;
+      lb.classList.add('open');
+      if (lbImg.complete && lbImg.naturalWidth) fitZoom();
+      else lbImg.onload = fitZoom;
+    }
+    function closeLightbox() { lb.classList.remove('open'); }
+
+    document.getElementById('btn-zoom').addEventListener('click', openLightbox);
+    document.getElementById('preview-box').addEventListener('click', openLightbox);
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+    document.getElementById('lb-in').addEventListener('click', () => { zoomPct = Math.min(250, zoomPct + 20); applyZoom(); });
+    document.getElementById('lb-out').addEventListener('click', () => { zoomPct = Math.max(35, zoomPct - 20); applyZoom(); });
+    document.getElementById('lb-fit').addEventListener('click', fitZoom);
+    lb.addEventListener('click', (e) => { if (e.target === lbBody) closeLightbox(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+    });
+
+    // Copy Note (with offline file:// fallback)
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const text = EXAMPLES[currentIdx].copyText;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('已複製「' + EXAMPLES[currentIdx].label + '」筆記！');
+      } catch {
+        showToast('瀏覽器阻擋複製，請手動選取文字');
+      }
+    });
+    
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

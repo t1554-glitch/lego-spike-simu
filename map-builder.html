@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00A8B5" />
+  <title>地圖重建｜SPIKE 機器人實驗室</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #F4F7FB; --surface: #FFFFFF; --border: #E2E8F0; --navy: #0F172A;
+      --text: #1E293B; --muted: #64748B; --teal: #00A8B5; --teal-dark: #008B96;
+      --teal-soft: #E8F7F8; --shadow: 0 10px 28px rgba(15, 23, 42, 0.06); --radius-md: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5;
+    }
+    .navbar { background: #FFFFFF; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav-inner { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 1.16rem; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-link { padding: 8px 12px; color: #334155; font-weight: 700; font-size: 0.92rem; text-decoration: none; border-radius: 10px; }
+    .nav-link:hover { background: #F1F5F9; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 10px;
+      border: 1.5px solid var(--teal); background: var(--teal-soft); color: #0B4E56;
+      font-size: 0.92rem; font-weight: 700; text-decoration: none; transition: all 0.16s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--teal); color: #FFFFFF; }
+
+    main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; flex: 1; }
+    .page-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .page-head h1 { font-size: 1.65rem; font-weight: 800; color: var(--navy); }
+    .page-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 22px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding: 20px; }
+    .sec-title { font-size: 0.96rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input[type="number"], select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid #CBD5E1;
+      font-size: 0.9rem; font-family: inherit; color: var(--navy); background: #FFFFFF;
+    }
+    textarea {
+      min-height: 145px; resize: vertical; line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
+    }
+    .check-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+    .check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 600; color: #475569; cursor: pointer; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn {
+      padding: 9px 12px; border-radius: 9px; border: 1.5px solid var(--teal); font-weight: 700;
+      font-size: 0.86rem; cursor: pointer; font-family: inherit; transition: all 0.15s ease; text-align: center;
+    }
+    .btn-solid { background: var(--teal); color: #FFFFFF; }
+    .btn-solid:hover { background: var(--teal-dark); }
+    .btn-ghost { background: #FFFFFF; color: var(--teal-dark); }
+    .btn-ghost:hover { background: var(--teal-soft); }
+    .btn-wide { grid-column: span 2; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .stat-label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--navy); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .canvas-wrap {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 360px;
+      border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; overflow: hidden;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: #475569; margin-top: 10px; font-weight: 600; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+    .tooltip {
+      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.92); color: #FFFFFF;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; display: none; white-space: nowrap;
+    }
+
+    .table-wrap { margin-top: 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #F8FAFC; color: #334155; font-weight: 800; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .tag-st { background: #DCFCE7; color: #15803D; }
+    .tag-cv { background: #E0F2FE; color: #0369A1; }
+    .tag-sh { background: #FFE4E6; color: #BE123C; }
+
+    details { margin-top: 18px; background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    summary { cursor: pointer; font-weight: 800; color: var(--navy); font-size: 0.92rem; }
+    pre {
+      margin-top: 10px; background: #0F172A; color: #E2E8F0; padding: 12px 14px; border-radius: 10px;
+      font-size: 0.82rem; overflow-x: auto; line-height: 1.55;
+    }
+
+    footer { border-top: 1px solid var(--border); background: #F8FAFC; padding: 18px 24px; text-align: center; font-size: 0.86rem; color: var(--muted); }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html"><svg class="logo-svg" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+  <line x1="22" y1="20" x2="18" y2="10" stroke="#00A8B5" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="17" cy="9" r="3.6" fill="#FFD21E" stroke="#0F172A" stroke-width="2.2"/>
+  <line x1="42" y1="20" x2="46" y2="10" stroke="#00A8B5" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="47" cy="9" r="3.6" fill="#FFD21E" stroke="#0F172A" stroke-width="2.2"/>
+  <rect x="4" y="30" width="8" height="14" rx="3.5" fill="#FFD21E" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="52" y="30" width="8" height="14" rx="3.5" fill="#FFD21E" stroke="#0F172A" stroke-width="2.4"/>
+  <rect x="11" y="19" width="42" height="34" rx="10" fill="#00A8B5" stroke="#0F172A" stroke-width="2.8"/>
+  <rect x="18" y="27" width="28" height="18" rx="6" fill="#0F2A3E"/>
+  <circle cx="26" cy="36" r="5" fill="#FFFFFF"/><circle cx="26" cy="36" r="2.3" fill="#0F172A"/>
+  <circle cx="38" cy="36" r="5" fill="#FFFFFF"/><circle cx="38" cy="36" r="2.3" fill="#0F172A"/>
+</svg><span>SPIKE 機器人實驗室</span></a>
+      <nav class="nav-actions" aria-label="頁面導覽">
+        <a class="nav-link" href="./index.html">返回首頁</a>
+        <a class="nav-btn active" href="./map-builder.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/>
+  <path d="M8.5 18H11a3 3 0 0 0 3-3V9a3 3 0 0 1 1.5-2.6"/>
+</svg><span>地圖重建</span></a>
+        <a class="nav-btn" href="./examples.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/>
+</svg><span>程式範例</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>地圖重建</h1>
+      <p>貼上 SPIKE 慢速循線紀錄的陀螺儀偏航角清單，透過航位推算還原 2D 路線與分段建議</p>
+    </div>
+
+    <div class="layout">
+      <aside class="panel">
+        <h2 class="sec-title">輸入探路數據</h2>
+        <div class="field">
+          <label for="yaw-input">偏航角清單（換行、逗號或空白分隔皆可）</label>
+          <textarea id="yaw-input" placeholder="例如：0, 1, 0, 15, 35, 55, ..."></textarea>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="interval-input">取樣間隔（圈）</label>
+            <input type="number" id="interval-input" value="0.22" step="0.01" min="0.02" max="5" />
+          </div>
+          <div class="field">
+            <label for="wheel-input">輪子一圈（cm）</label>
+            <input type="number" id="wheel-input" value="17.5" step="0.1" min="1" max="100" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dir-select">角度正負定義</label>
+          <select id="dir-select">
+            <option value="1">右轉偏航角增加（SPIKE 標準）</option>
+            <option value="-1">左轉偏航角增加（反向安裝）</option>
+          </select>
+        </div>
+
+        <div class="check-list">
+          <label class="check-inline"><input type="checkbox" id="chk-unwrap" checked />自動展開 ±180° 跨界跳變</label>
+          <label class="check-inline"><input type="checkbox" id="chk-mat" />顯示 120 × 180 cm 場地比例框</label>
+          <label class="check-inline"><input type="checkbox" id="chk-black" />以純黑 1.25 cm 線條預覽</label>
+        </div>
+
+        <div class="btn-grid">
+          <button type="button" class="btn btn-solid btn-wide" id="btn-sample">載入範例數據</button>
+          <button type="button" class="btn btn-ghost" id="btn-export">匯出 1:1 SVG</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">清空資料</button>
+        </div>
+
+        <details>
+          <summary>查看 SPIKE 紀錄積木寫法</summary>
+          <pre id="spike-code">當程序啟動時
+  刪除 [table] 的全部項目
+  將運轉電機設置為 [A+B]
+  將電機旋轉一圈設置為 (17.5) [厘米]
+  [A+B] 將相對位置設置為 (0)
+  將偏航角設為 0
+  等待 (0.2) 秒
+  將 (偏航 角度) 加入 [table]
+  將 [圈數] 設為 (0)
+  將 [下次紀錄] 設為 (0.22)
+  重置計時器
+  重複執行直到 &lt;(計時器) &gt; (20)&gt;
+    PD雙循 (20) (0.5) (0.25)
+    將 [圈數] 設為 ([絕對值] (((A 相對位置) - (B 相對位置)) / (720)))
+    如果 &lt;(圈數) &gt; (下次紀錄)&gt; 那麼
+      將 (偏航 角度) 加入 [table]
+      將 [下次紀錄] 增加 (0.22)
+  停止運動</pre>
+        </details>
+      </aside>
+
+      <section class="panel">
+        <div class="stats-row">
+          <div class="stat"><div class="stat-label">取樣筆數</div><div class="stat-val" id="st-count">0</div></div>
+          <div class="stat"><div class="stat-label">預估總圈數</div><div class="stat-val" id="st-turns">0.00</div></div>
+          <div class="stat"><div class="stat-label">預估總里程</div><div class="stat-val" id="st-dist">0.0 cm</div></div>
+          <div class="stat"><div class="stat-label">路線外框尺寸</div><div class="stat-val" id="st-bbox">0 × 0 cm</div></div>
+        </div>
+
+        <div class="canvas-wrap" id="map-wrap">
+          <canvas id="map-canvas"></canvas>
+          <div class="tooltip" id="map-tip"></div>
+        </div>
+
+        <div class="legend">
+          <span><span class="dot" style="background:#10B981;"></span>直線段（|Δθ| &lt; 4°）</span>
+          <span><span class="dot" style="background:#0284C7;"></span>緩彎（4° ～ 12°）</span>
+          <span><span class="dot" style="background:#E11D48;"></span>急彎（&gt; 12°）</span>
+          <span><span class="dot" style="background:#0F172A;"></span>起點（綠圈）/ 終點（紅框）</span>
+        </div>
+
+        <div class="table-wrap">
+          <h3 class="sec-title" style="margin-bottom:8px;">自動分段路況建議</h3>
+          <table>
+            <thead>
+              <tr><th>段次</th><th>圈數區間</th><th>長度</th><th>累積偏航變化</th><th>路況</th><th>配速建議</th></tr>
+            </thead>
+            <tbody id="seg-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>SPIKE 機器人實驗室 · 學生自主練習入口</footer>
+
+  <script>
+    const SAMPLE_DATA = "90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 108, 126, 144, 162, -180, -162, -144, -126, -108, -90, -90, -90, -90, -90, -90, -90, -90, -90, -90, -90, -105, -120, -135, -150, -165, -180, -165, -150, -135, -120, -105, -90, -90, -90, -90, -90, -90, -90, -90, -90, -108, -126, -144, -162, -180, 162, 144, 126, 108, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90";
+
+    const yawInput = document.getElementById('yaw-input');
+    const intervalInput = document.getElementById('interval-input');
+    const wheelInput = document.getElementById('wheel-input');
+    const dirSelect = document.getElementById('dir-select');
+    const chkUnwrap = document.getElementById('chk-unwrap');
+    const chkMat = document.getElementById('chk-mat');
+    const chkBlack = document.getElementById('chk-black');
+    const canvas = document.getElementById('map-canvas');
+    const ctx = canvas.getContext('2d');
+    const tip = document.getElementById('map-tip');
+
+    let points = [];
+    let transform = { ox: 0, oy: 0, scale: 1 };
+
+    function parseAngles(str) {
+      if (!str.trim()) return [];
+      const matches = str.match(/-?\d+(?:\.\d+)?/g);
+      return matches ? matches.map(Number).filter((n) => Number.isFinite(n)) : [];
+    }
+
+    function classifyDelta(d) {
+      const ad = Math.abs(d);
+      if (ad < 4) return 'straight';
+      if (ad <= 12) return d > 0 ? 'curve-r' : 'curve-l';
+      return d > 0 ? 'sharp-r' : 'sharp-l';
+    }
+
+    function rebuild() {
+      const raw = parseAngles(yawInput.value);
+      const intervalTurns = Math.max(0.01, parseFloat(intervalInput.value) || 0.22);
+      const wheelCm = Math.max(0.5, parseFloat(wheelInput.value) || 17.5);
+      const sign = parseFloat(dirSelect.value) || 1;
+      const ds = intervalTurns * wheelCm;
+
+      if (raw.length === 0) {
+        points = [];
+        document.getElementById('st-count').textContent = '0';
+        document.getElementById('st-turns').textContent = '0.00';
+        document.getElementById('st-dist').textContent = '0.0 cm';
+        document.getElementById('st-bbox').textContent = '0 × 0 cm';
+        document.getElementById('seg-tbody').innerHTML = '<tr><td colspan="6" style="color:#64748B;">請先在左側貼上偏航角數據或按「載入範例數據」。</td></tr>';
+        drawMap();
+        return;
+      }
+
+      const unwrapped = [raw[0]];
+      for (let i = 1; i < raw.length; i++) {
+        let d = raw[i] - raw[i - 1];
+        if (chkUnwrap.checked) {
+          while (d < -180) d += 360;
+          while (d > 180) d -= 360;
+        }
+        unwrapped.push(unwrapped[i - 1] + d);
+      }
+
+      points = [{ x: 0, y: 0, theta: unwrapped[0], raw: raw[0], delta: 0, turns: 0, dist: 0, kind: 'straight' }];
+      for (let i = 1; i < unwrapped.length; i++) {
+        const prev = points[i - 1];
+        const d = unwrapped[i] - unwrapped[i - 1];
+        const midRad = ((unwrapped[i - 1] + unwrapped[i]) / 2) * sign * Math.PI / 180;
+        points.push({
+          x: prev.x + ds * Math.sin(midRad),
+          y: prev.y - ds * Math.cos(midRad),
+          theta: unwrapped[i],
+          raw: raw[i],
+          delta: d,
+          turns: i * intervalTurns,
+          dist: i * ds,
+          kind: classifyDelta(d),
+        });
+      }
+
+      const xs = points.map((p) => p.x);
+      const ys = points.map((p) => p.y);
+      const bw = Math.max(...xs) - Math.min(...xs);
+      const bh = Math.max(...ys) - Math.min(...ys);
+      const last = points[points.length - 1];
+
+      document.getElementById('st-count').textContent = String(raw.length);
+      document.getElementById('st-turns').textContent = last.turns.toFixed(2);
+      document.getElementById('st-dist').textContent = last.dist.toFixed(1) + ' cm';
+      document.getElementById('st-bbox').textContent = `${bw.toFixed(0)} × ${bh.toFixed(0)} cm`;
+
+      // Group consecutive segments
+      const segs = [];
+      for (let i = 1; i < points.length; i++) {
+        const k = points[i].kind;
+        const prevSeg = segs[segs.length - 1];
+        if (prevSeg && prevSeg.kind === k) {
+          prevSeg.endIdx = i;
+          prevSeg.dSum += points[i].delta;
+        } else {
+          segs.push({ kind: k, startIdx: i - 1, endIdx: i, dSum: points[i].delta });
+        }
+      }
+      const meta = {
+        'straight': { label: '直線段', cls: 'tag-st', advice: '可提速衝刺、微降 P 值' },
+        'curve-r':  { label: '右緩彎', cls: 'tag-cv', advice: '中高速 PD 貼線' },
+        'curve-l':  { label: '左緩彎', cls: 'tag-cv', advice: '中高速 PD 貼線' },
+        'sharp-r':  { label: '右急彎', cls: 'tag-sh', advice: '提前降速＋防爆保護' },
+        'sharp-l':  { label: '左急彎', cls: 'tag-sh', advice: '提前降速＋防爆保護' },
+      };
+      const tbody = document.getElementById('seg-tbody');
+      tbody.innerHTML = segs.map((s, idx) => {
+        const p0 = points[s.startIdx], p1 = points[s.endIdx];
+        const m = meta[s.kind];
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td style="font-variant-numeric:tabular-nums;">${p0.turns.toFixed(2)} ～ ${p1.turns.toFixed(2)}</td>
+          <td style="font-variant-numeric:tabular-nums;">${(p1.dist - p0.dist).toFixed(1)} cm</td>
+          <td style="font-variant-numeric:tabular-nums;">${s.dSum > 0 ? '+' : ''}${s.dSum.toFixed(0)}°</td>
+          <td><span class="tag ${m.cls}">${m.label}</span></td>
+          <td>${m.advice}</td>
+        </tr>`;
+      }).join('');
+
+      drawMap();
+    }
+
+    function drawMap() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = Math.max(300, rect.width), ch = Math.max(240, rect.height);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, cw, ch);
+
+      if (points.length < 2) {
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 15px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('尚無路線資料', cw / 2, ch / 2);
+        return;
+      }
+
+      let minX = Math.min(...points.map((p) => p.x));
+      let maxX = Math.max(...points.map((p) => p.x));
+      let minY = Math.min(...points.map((p) => p.y));
+      let maxY = Math.max(...points.map((p) => p.y));
+
+      const padCm = 12;
+      minX -= padCm; maxX += padCm; minY -= padCm; maxY += padCm;
+      if (chkMat.checked) {
+        const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
+        minX = Math.min(minX, midX - 90); maxX = Math.max(maxX, midX + 90);
+        minY = Math.min(minY, midY - 60); maxY = Math.max(maxY, midY + 60);
+      }
+
+      const scale = Math.min((cw - 44) / Math.max(10, maxX - minX), (ch - 44) / Math.max(10, maxY - minY));
+      const ox = cw / 2 - ((minX + maxX) / 2) * scale;
+      const oy = ch / 2 - ((minY + maxY) / 2) * scale;
+      transform = { ox, oy, scale };
+
+      // 10cm minor grid / 50cm major grid
+      const xStart = Math.floor(minX / 10) * 10, xEnd = Math.ceil(maxX / 10) * 10;
+      const yStart = Math.floor(minY / 10) * 10, yEnd = Math.ceil(maxY / 10) * 10;
+      for (let gx = xStart; gx <= xEnd; gx += 10) {
+        const px = ox + gx * scale;
+        ctx.strokeStyle = gx % 50 === 0 ? '#CBD5E1' : '#F1F5F9';
+        ctx.lineWidth = gx % 50 === 0 ? 1.2 : 1;
+        ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, ch); ctx.stroke();
+      }
+      for (let gy = yStart; gy <= yEnd; gy += 10) {
+        const py = oy + gy * scale;
+        ctx.strokeStyle = gy % 50 === 0 ? '#CBD5E1' : '#F1F5F9';
+        ctx.lineWidth = gy % 50 === 0 ? 1.2 : 1;
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(cw, py); ctx.stroke();
+      }
+
+      // Optional 180 x 120 cm reference mat outline
+      if (chkMat.checked) {
+        const midX = (Math.min(...points.map((p) => p.x)) + Math.max(...points.map((p) => p.x))) / 2;
+        const midY = (Math.min(...points.map((p) => p.y)) + Math.max(...points.map((p) => p.y))) / 2;
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(ox + (midX - 90) * scale, oy + (midY - 60) * scale, 180 * scale, 120 * scale);
+        ctx.restore();
+      }
+
+      // Draw track segments
+      const colMap = { 'straight': '#10B981', 'curve-r': '#0284C7', 'curve-l': '#0284C7', 'sharp-r': '#E11D48', 'sharp-l': '#E11D48' };
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      const linePx = chkBlack.checked ? Math.max(2, 1.25 * scale) : Math.max(3.5, Math.min(8, 1.25 * scale));
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1], p1 = points[i];
+        ctx.strokeStyle = chkBlack.checked ? '#000000' : colMap[p1.kind];
+        ctx.lineWidth = linePx;
+        ctx.beginPath();
+        ctx.moveTo(ox + p0.x * scale, oy + p0.y * scale);
+        ctx.lineTo(ox + p1.x * scale, oy + p1.y * scale);
+        ctx.stroke();
+      }
+
+      // Start & End markers
+      const ps = points[0], pe = points[points.length - 1];
+      ctx.fillStyle = '#00A8B5';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(ox + ps.x * scale, oy + ps.y * scale, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = '#E11D48';
+      ctx.fillRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
+      ctx.strokeRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (points.length < 2) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let best = null, bestD = 18;
+      points.forEach((p, idx) => {
+        const d = Math.hypot(mx - (transform.ox + p.x * transform.scale), my - (transform.oy + p.y * transform.scale));
+        if (d < bestD) { bestD = d; best = { p, idx }; }
+      });
+      if (!best) { tip.style.display = 'none'; return; }
+      tip.style.display = 'block';
+      tip.style.left = Math.min(rect.width - 170, mx + 12) + 'px';
+      tip.style.top = Math.max(8, my - 38) + 'px';
+      tip.textContent = `#${best.idx}｜${best.p.turns.toFixed(2)} 圈 (${best.p.dist.toFixed(1)} cm)｜${best.p.raw}°`;
+    });
+    canvas.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+
+    document.getElementById('btn-sample').addEventListener('click', () => {
+      yawInput.value = SAMPLE_DATA;
+      rebuild();
+    });
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      yawInput.value = '';
+      rebuild();
+    });
+    document.getElementById('btn-export').addEventListener('click', () => {
+      if (points.length < 2) return;
+      const pad = 100; // 10cm margin in mm
+      const minX = Math.min(...points.map((p) => p.x * 10)) - pad;
+      const maxX = Math.max(...points.map((p) => p.x * 10)) + pad;
+      const minY = Math.min(...points.map((p) => p.y * 10)) - pad;
+      const maxY = Math.max(...points.map((p) => p.y * 10)) + pad;
+      const w = Math.max(200, Math.ceil(maxX - minX));
+      const h = Math.max(200, Math.ceil(maxY - minY));
+      const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.x * 10 - minX).toFixed(1)} ${(p.y * 10 - minY).toFixed(1)}`).join(' ');
+      const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
+  <rect x="0" y="0" width="${w}" height="${h}" fill="#FFFFFF"/>
+  <path d="${d}" fill="none" stroke="#000000" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'reconstructed_track_1.25cm.svg';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    [yawInput, intervalInput, wheelInput, dirSelect, chkUnwrap, chkMat, chkBlack].forEach((el) => {
+      el.addEventListener('input', rebuild);
+      el.addEventListener('change', rebuild);
+    });
+    window.addEventListener('resize', drawMap);
+
+    // Load sample on first visit so students see an immediate working example
+    yawInput.value = SAMPLE_DATA;
+    rebuild();
+    
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
