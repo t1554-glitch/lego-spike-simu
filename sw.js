@@ -1,6 +1,6 @@
 // 每次更新任何 HTML、圖片或資料後，請把下方 v1 改成 v2、v3...
 // 學生下次連網開啟時，瀏覽器就會自動清掉舊快取並換成新版！
-const CACHE_NAME = 'spike-toolbox-v1';
+const CACHE_NAME = 'spike-toolbox-v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -21,7 +21,7 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) => cache.addAll(PRECACHE_ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting())
   );
 });

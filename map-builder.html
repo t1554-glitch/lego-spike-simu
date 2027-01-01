@@ -75,12 +75,17 @@
       position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 360px;
       border-radius: 12px; border: 1.5px solid #CBD5E1; background: #FFFFFF; overflow: hidden;
     }
-    canvas { width: 100%; height: 100%; display: block; }
+    canvas {
+      width: 100%; height: 100%; display: block;
+      touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
     .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: #475569; margin-top: 10px; font-weight: 600; }
+    .hint-line { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
     .tooltip {
-      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.92); color: #FFFFFF;
-      padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; display: none; white-space: nowrap;
+      position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.94); color: #FFFFFF;
+      padding: 6px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; display: none; white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22); z-index: 5; font-variant-numeric: tabular-nums;
     }
 
     .table-wrap { margin-top: 18px; overflow-x: auto; }
@@ -103,6 +108,11 @@
     @media (max-width: 960px) {
       .layout { grid-template-columns: 1fr; }
       .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      main { padding: 16px 14px 36px; }
+      .panel { padding: 14px; }
+      .canvas-wrap { min-height: 260px; }
     }
   </style>
 </head>
@@ -221,6 +231,7 @@
           <span><span class="dot" style="background:#E11D48;"></span>急彎（&gt; 12°）</span>
           <span><span class="dot" style="background:#0F172A;"></span>起點（綠圈）/ 終點（紅框）</span>
         </div>
+        <p class="hint-line">提示：電腦滑鼠移過路線、手機或平板點擊／拖曳路線即可顯示圈數與偏航角（點擊空白處關閉）。</p>
 
         <div class="table-wrap">
           <h3 class="sec-title" style="margin-bottom:8px;">自動分段路況建議</h3>
@@ -253,6 +264,8 @@
 
     let points = [];
     let transform = { ox: 0, oy: 0, scale: 1 };
+    let activeIdx = -1;
+    let isPointerDown = false;
 
     function parseAngles(str) {
       if (!str.trim()) return [];
@@ -274,6 +287,8 @@
       const sign = parseFloat(dirSelect.value) || 1;
       const ds = intervalTurns * wheelCm;
 
+      activeIdx = -1;
+      tip.style.display = 'none';
       if (raw.length === 0) {
         points = [];
         document.getElementById('st-count').textContent = '0';
@@ -449,24 +464,108 @@
       ctx.fillStyle = '#E11D48';
       ctx.fillRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
       ctx.strokeRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
+
+      // Highlight selected / hovered point so finger never hides the exact location
+      if (activeIdx >= 0 && activeIdx < points.length) {
+        const pa = points[activeIdx];
+        const ax = ox + pa.x * scale;
+        const ay = oy + pa.y * scale;
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+        ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FACC15';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
+    function hideTooltip() {
+      if (activeIdx !== -1) {
+        activeIdx = -1;
+        drawMap();
+      }
+      tip.style.display = 'none';
+    }
+
+    function showTooltipAt(clientX, clientY, isTouch) {
       if (points.length < 2) return;
       const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-      let best = null, bestD = 18;
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const maxHit = isTouch ? 34 : 18;
+      let best = null, bestD = maxHit;
       points.forEach((p, idx) => {
         const d = Math.hypot(mx - (transform.ox + p.x * transform.scale), my - (transform.oy + p.y * transform.scale));
         if (d < bestD) { bestD = d; best = { p, idx }; }
       });
-      if (!best) { tip.style.display = 'none'; return; }
-      tip.style.display = 'block';
-      tip.style.left = Math.min(rect.width - 170, mx + 12) + 'px';
-      tip.style.top = Math.max(8, my - 38) + 'px';
+      if (!best) {
+        hideTooltip();
+        return;
+      }
+      if (activeIdx !== best.idx) {
+        activeIdx = best.idx;
+        drawMap();
+      }
+      const px = transform.ox + best.p.x * transform.scale;
+      const py = transform.oy + best.p.y * transform.scale;
       tip.textContent = `#${best.idx}｜${best.p.turns.toFixed(2)} 圈 (${best.p.dist.toFixed(1)} cm)｜${best.p.raw}°`;
+      tip.style.display = 'block';
+
+      const tw = tip.offsetWidth || 190;
+      const th = tip.offsetHeight || 30;
+      const liftY = isTouch ? 52 : 38;
+      let left = isTouch ? px - tw / 2 : mx + 12;
+      let top = (isTouch ? py : my) - liftY;
+      left = Math.max(8, Math.min(rect.width - tw - 8, left));
+      if (top < 8) {
+        top = Math.min(rect.height - th - 8, (isTouch ? py : my) + (isTouch ? 24 : 16));
+      }
+      tip.style.left = Math.round(left) + 'px';
+      tip.style.top = Math.round(top) + 'px';
+    }
+
+    if (window.PointerEvent) {
+      canvas.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        if (canvas.setPointerCapture) {
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        showTooltipAt(e.clientX, e.clientY, e.pointerType !== 'mouse');
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'mouse' || isPointerDown) {
+          showTooltipAt(e.clientX, e.clientY, e.pointerType !== 'mouse');
+        }
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        isPointerDown = false;
+        if (canvas.releasePointerCapture) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+      });
+      canvas.addEventListener('pointercancel', () => {
+        isPointerDown = false;
+      });
+      canvas.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse' && !isPointerDown) hideTooltip();
+      });
+    } else {
+      // Fallback for older mobile browsers without PointerEvent
+      canvas.addEventListener('mousemove', (e) => showTooltipAt(e.clientX, e.clientY, false));
+      canvas.addEventListener('mouseleave', hideTooltip);
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) showTooltipAt(e.touches[0].clientX, e.touches[0].clientY, true);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) showTooltipAt(e.touches[0].clientX, e.touches[0].clientY, true);
+      }, { passive: true });
+    }
+
+    document.addEventListener('pointerdown', (e) => {
+      if (activeIdx !== -1 && !canvas.contains(e.target)) hideTooltip();
     });
-    canvas.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
 
     document.getElementById('btn-sample').addEventListener('click', () => {
       yawInput.value = SAMPLE_DATA;
