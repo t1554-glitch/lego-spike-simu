@@ -76,6 +76,185 @@
     }
     .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: #475569; margin-top: 10px; font-weight: 600; }
     .hint-line { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+    /* v11: Mode Toolbar, Save Status, Custom × Segment Cards */
+    .save-status {
+      margin-top: 8px; font-size: 0.76rem; font-weight: 700; color: #0F766E;
+      display: flex; align-items: center; gap: 5px; min-height: 18px;
+    }
+    .save-status.warn { color: #B45309; }
+
+    .map-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 11px;
+    }
+    .mode-seg {
+      display: inline-flex; background: #F1F5F9; border: 1px solid var(--border);
+      padding: 3px; border-radius: 10px; gap: 3px;
+    }
+    .mode-pill {
+      border: none; background: transparent; color: #475569; font-weight: 800;
+      font-size: 0.84rem; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+      font-family: inherit; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .mode-pill:hover { color: var(--navy); }
+    .mode-pill.active {
+      background: #FFFFFF; color: var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .mode-pill.cut-on.active {
+      background: #EA580C; color: #FFFFFF;
+    }
+    .toolbar-right {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .early-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+      border-radius: 999px; background: #FFF7ED; border: 1px solid #FED7AA;
+      color: #9A3412; font-size: 0.79rem; font-weight: 800; cursor: pointer;
+      user-select: none;
+    }
+    .early-chip input { accent-color: #EA580C; cursor: pointer; }
+    .btn-mini {
+      padding: 5px 10px; border-radius: 8px; border: 1.5px solid #CBD5E1;
+      background: #FFFFFF; color: #475569; font-size: 0.79rem; font-weight: 700;
+      font-family: inherit; cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn-mini:hover:not(:disabled) { border-color: #EF4444; color: #DC2626; background: #FEF2F2; }
+    .btn-mini:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-mini.copy-code {
+      border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft);
+    }
+    .btn-mini.copy-code:hover { background: var(--teal); color: #FFFFFF; }
+
+    .canvas-wrap.cut-mode canvas { cursor: crosshair; }
+
+    .route-alert {
+      display: none; margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+      background: #FFFBEB; border: 1px solid #FCD34D; color: #92400E;
+      font-size: 0.8rem; font-weight: 700; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .route-alert.show { display: flex; }
+
+    .seg-panel {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .seg-empty {
+      background: #F8FAFC; border: 1.5px dashed #CBD5E1; border-radius: 12px;
+      padding: 12px 14px; font-size: 0.83rem; color: #475569; font-weight: 600;
+      line-height: 1.55; text-align: center;
+    }
+    .seg-empty strong { color: #C2410C; }
+
+    .seg-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
+    }
+    .seg-head-title {
+      font-size: 0.94rem; font-weight: 800; color: var(--navy);
+    }
+    .seg-head-tools {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .fixed-d-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #F8FAFC; border: 1px solid var(--border);
+      padding: 4px 9px; border-radius: 9px; font-size: 0.79rem;
+      font-weight: 700; color: #334155;
+    }
+    .fixed-d-box input {
+      width: 64px; padding: 3px 6px; border-radius: 6px;
+      border: 1.5px solid #CBD5E1; font-size: 0.82rem; font-weight: 700;
+      color: var(--navy); font-variant-numeric: tabular-nums;
+    }
+    .seg-disclaimer {
+      font-size: 0.75rem; color: var(--muted); font-weight: 600;
+      margin-bottom: 10px; line-height: 1.45;
+    }
+
+    .seg-list { display: flex; flex-direction: column; gap: 9px; }
+    .seg-card {
+      border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; background: #FFFFFF;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .seg-card.kind-straight { border-left: 5px solid #10B981; }
+    .seg-card.kind-curve { border-left: 5px solid #0284C7; }
+    .seg-card.kind-sharp { border-left: 5px solid #E11D48; }
+
+    .seg-row-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px 10px;
+    }
+    .seg-title-grp {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    }
+    .seg-idx { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+    .seg-badge {
+      padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+    }
+    .seg-badge.straight { background: #DCFCE7; color: #15803D; }
+    .seg-badge.curve { background: #E0F2FE; color: #0369A1; }
+    .seg-badge.sharp { background: #FFE4E6; color: #BE123C; }
+    .seg-range {
+      font-size: 0.8rem; font-weight: 700; color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+    .seg-cut-note {
+      font-size: 0.77rem; font-weight: 700; color: #9A3412;
+      background: #FFF7ED; border: 1px solid #FED7AA;
+      padding: 2px 8px; border-radius: 6px; font-variant-numeric: tabular-nums;
+    }
+    .seg-strat {
+      font-size: 0.79rem; font-weight: 700; color: #334155;
+      background: #F8FAFC; border: 1px solid var(--border);
+      padding: 3px 9px; border-radius: 7px; display: inline-flex;
+      align-items: center; gap: 5px;
+    }
+    .seg-inputs {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+    }
+    .seg-inp-grp {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.79rem; font-weight: 700; color: #475569;
+    }
+    .seg-inp-grp input[type="number"] {
+      width: 68px; padding: 4px 7px; border-radius: 7px;
+      border: 1.5px solid #CBD5E1; font-size: 0.82rem; font-weight: 700;
+      color: var(--navy); font-variant-numeric: tabular-nums;
+    }
+    .seg-inp-grp input[type="text"] {
+      width: 145px; padding: 4px 8px; border-radius: 7px;
+      border: 1.5px solid #CBD5E1; font-size: 0.8rem; font-weight: 600;
+      color: var(--navy); background: #FFFFFF; font-family: inherit;
+    }
+    .seg-chk {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.79rem; font-weight: 700; color: #334155; cursor: pointer;
+    }
+    .seg-chk input { accent-color: var(--teal); cursor: pointer; }
+    .btn-del-cut {
+      padding: 3px 8px; border-radius: 7px; border: 1px solid #FECACA;
+      background: #FEF2F2; color: #B91C1C; font-size: 0.75rem; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-del-cut:hover { background: #FEE2E2; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A; color: #FFFFFF; padding: 9px 18px;
+      border-radius: 999px; font-size: 0.88rem; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: all 0.2s ease;
+      z-index: 320; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .seg-inp-grp input[type="text"] { width: 100%; min-width: 140px; }
+      .seg-card { padding: 10px 11px; }
+    }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
     .tooltip {
       position: absolute; pointer-events: none; background: rgba(15, 23, 42, 0.94); color: #FFFFFF;
@@ -714,16 +893,32 @@
 
         <div class="check-list">
           <label class="check-inline"><input type="checkbox" id="chk-ticks" checked />在線上顯示圈數刻度</label>
+          <label class="check-inline"><input type="checkbox" id="chk-arrows" checked />在線上顯示前進方向箭頭</label>
           <label class="check-inline"><input type="checkbox" id="chk-black" />以純黑 1.25 cm 線條預覽</label>
         </div>
 
         <div class="btn-grid">
           <button type="button" class="btn btn-ghost" id="btn-clear">清空資料</button>
         </div>
+        <div class="save-status" id="save-status" aria-live="polite"></div>
 
       </aside>
 
       <section class="panel">
+        <div class="map-toolbar">
+          <div class="mode-seg" role="tablist" aria-label="地圖互動模式">
+            <button type="button" class="mode-pill active" id="mode-view" role="tab" aria-selected="true">🔍 看圈數</button>
+            <button type="button" class="mode-pill cut-on" id="mode-cut" role="tab" aria-selected="false">✕ 點 × 切段</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="early-chip" title="從直線切進彎道（或緩彎切急彎）時，提醒在圖上彎口前 0.30 圈先切換減速">
+              <input type="checkbox" id="chk-early-brake" checked />
+              <span>自動提醒提早 0.3 圈減速</span>
+            </label>
+            <button type="button" class="btn-mini" id="btn-clear-cuts" disabled>清除所有 ×</button>
+          </div>
+        </div>
+
         <div class="canvas-wrap" id="map-wrap">
           <canvas id="map-canvas"></canvas>
           <div class="tooltip" id="map-tip"></div>
@@ -733,9 +928,38 @@
           <span title="轉彎半徑大於 60 cm"><span class="dot" style="background:#10B981;"></span>直線（很直）</span>
           <span title="轉彎半徑 18 ～ 60 cm"><span class="dot" style="background:#0284C7;"></span>緩彎</span>
           <span title="轉彎半徑小於 18 cm"><span class="dot" style="background:#E11D48;"></span>急彎（要減速）</span>
+          <span><span class="dot" style="background:#EA580C;"></span>自訂切點（×）</span>
           <span><span class="dot" style="background:#0F172A;"></span>起點（綠圈）/ 終點（紅框）</span>
         </div>
-        <p class="hint-line">提示：滑鼠移到線上任何位置（手機點擊／拖曳）都能看對應圈數；正式開快車時，建議比圖上的彎口<strong>提早 0.2～0.3 圈</strong>先減速（點擊空白處關閉提示框）。</p>
+        <p class="hint-line" id="mode-hint">提示：滑鼠移到線上任何位置（手機點擊／拖曳）都能看對應圈數；想自訂分段，請點上方「<strong>✕ 點 × 切段</strong>」（點擊空白處關閉提示框）。</p>
+
+        <div class="route-alert" id="route-alert">
+          <span id="route-alert-text">偵測到你貼上了新的路線數據。</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-mini" id="btn-alert-clear">清除舊 × 重新切段</button>
+            <button type="button" class="btn-mini" id="btn-alert-keep">保留目前 ×</button>
+          </div>
+        </div>
+
+        <div class="seg-panel" id="seg-panel">
+          <div class="seg-empty" id="seg-empty">
+            想規劃分段跑法？切換到上方「<strong>✕ 點 × 切段</strong>」後，在路線的入彎／出彎處點一下放置 <strong>×</strong>，下方就會顯示每一段的圈數細節與參數紀錄格。
+          </div>
+          <div id="seg-content" style="display:none;">
+            <div class="seg-head">
+              <div class="seg-head-title" id="seg-head-title">自訂分段筆記</div>
+              <div class="seg-head-tools">
+                <label class="fixed-d-box" title="先在長直線測出不發抖的 D 值後，全場各段共用這一個數字">
+                  <span>全場固定 D</span>
+                  <input type="number" id="inp-global-d" step="0.05" min="0" max="5" placeholder="自填" />
+                </label>
+                <button type="button" class="btn-mini copy-code" id="btn-copy-plan">📋 複製切段程式文字</button>
+              </div>
+            </div>
+            <p class="seg-disclaimer">※ 本頁<strong>不猜測固定速度與 P 值</strong>（避免與實車重量、輪距及場地反光不符）；請依策略方向從慢速試起，再把你<strong>實測穩過</strong>的數字記在下方空格（會自動暫存在這台裝置）。</p>
+            <div class="seg-list" id="seg-list"></div>
+          </div>
+        </div>
 
       </section>
     </div>
@@ -1025,31 +1249,130 @@
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <footer>SPIKE 機器人實驗室 · 學生自主練習入口</footer>
 
   <script>
     const SAMPLE_DATA = "90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 108, 126, 144, 162, -180, -162, -144, -126, -108, -90, -90, -90, -90, -90, -90, -90, -90, -90, -90, -90, -105, -120, -135, -150, -165, -180, -165, -150, -135, -120, -105, -90, -90, -90, -90, -90, -90, -90, -90, -90, -108, -126, -144, -162, -180, 162, 144, 126, 108, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90, 90";
+
+    const STATE_KEY = 'spike_map_state_v1';
+    const EARLY_BRAKE_TURNS = 0.30;
 
     const yawInput = document.getElementById('yaw-input');
     const intervalInput = document.getElementById('interval-input');
     const wheelInput = document.getElementById('wheel-input');
     const sensorInput = document.getElementById('sensor-input');
     const chkTicks = document.getElementById('chk-ticks');
+    const chkArrows = document.getElementById('chk-arrows');
     const chkBlack = document.getElementById('chk-black');
+    const chkEarlyBrake = document.getElementById('chk-early-brake');
+    const globalDInput = document.getElementById('inp-global-d');
+    const mapWrap = document.getElementById('map-wrap');
     const canvas = document.getElementById('map-canvas');
     const ctx = canvas.getContext('2d');
     const tip = document.getElementById('map-tip');
+    const modeViewBtn = document.getElementById('mode-view');
+    const modeCutBtn = document.getElementById('mode-cut');
+    const modeHint = document.getElementById('mode-hint');
+    const btnClearCuts = document.getElementById('btn-clear-cuts');
+    const saveStatus = document.getElementById('save-status');
+    const routeAlert = document.getElementById('route-alert');
+    const routeAlertText = document.getElementById('route-alert-text');
+    const segEmpty = document.getElementById('seg-empty');
+    const segContent = document.getElementById('seg-content');
+    const segHeadTitle = document.getElementById('seg-head-title');
+    const segList = document.getElementById('seg-list');
+    const toast = document.getElementById('toast');
 
     let points = [];
     let transform = { ox: 0, oy: 0, scale: 1 };
     let activePt = null;
     let isPointerDown = false;
+    let mode = 'view'; // 'view' | 'cut'
+    let cuts = [];     // sorted array of { id: number, turns: number }
+    let segNotes = []; // aligned with segments (length === cuts.length + 1): { speed, p, useGuard, note }
+    let nextCutId = 1;
+    let draggingCutIdx = -1;
+    let dragMoved = false;
+    let lastRouteSig = '';
+    let saveTimer = null;
 
     const KIND_META = {
       'straight': { label: '直線', color: '#10B981' },
       'curve':    { label: '緩彎', color: '#0284C7' },
       'sharp':    { label: '急彎', color: '#E11D48' },
     };
+
+    const SEG_META = {
+      'straight': { label: '大直道', cls: 'straight', sev: 0, strat: '速度高 ／ P 調低（防蛇行）', defaultGuard: false },
+      'curve':    { label: '有緩彎', cls: 'curve',    sev: 1, strat: '速度中 ／ P 適中 ＋ 防爆兜底', defaultGuard: true },
+      'sharp':    { label: '有急彎', cls: 'sharp',    sev: 2, strat: '速度低 ／ P 調高 ＋ 開防爆', defaultGuard: true },
+    };
+
+    function round2(n) {
+      return Math.round(n * 100) / 100;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function routeSignature(raw) {
+      if (!raw.length) return '';
+      const sample = raw.length > 16
+        ? raw.slice(0, 6).concat(raw.slice(-6)).join(',')
+        : raw.join(',');
+      return raw.length + '|' + sample;
+    }
+
+    function saveStateNow() {
+      try {
+        const payload = {
+          yawText: yawInput.value,
+          interval: intervalInput.value,
+          wheel: wheelInput.value,
+          sensor: sensorInput.value,
+          chkTicks: chkTicks.checked,
+          chkArrows: chkArrows.checked,
+          chkBlack: chkBlack.checked,
+          chkEarlyBrake: chkEarlyBrake.checked,
+          globalD: globalDInput.value,
+          cuts,
+          segNotes,
+          nextCutId,
+          routeSig: lastRouteSig,
+        };
+        localStorage.setItem(STATE_KEY, JSON.stringify(payload));
+        if (saveStatus) {
+          saveStatus.classList.remove('warn');
+          saveStatus.textContent = '✓ 已自動暫存於這台裝置';
+        }
+      } catch (_) {
+        if (saveStatus) {
+          saveStatus.classList.add('warn');
+          saveStatus.textContent = '瀏覽器無法暫存（無痕模式關閉後資料不會保留）';
+        }
+      }
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveStateNow, 220);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STATE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
 
     function parseAnglesWithMeta(str) {
       if (!str.trim()) return { values: [], strippedIndex: false };
@@ -1087,7 +1410,336 @@
       return r === 0 ? 0 : r;
     }
 
-    function rebuild() {
+    function getPointAtTurns(targetTurns) {
+      if (points.length < 2) return null;
+      const total = points[points.length - 1].turns;
+      const tClamped = Math.max(0, Math.min(total, targetTurns));
+      let segIdx = 1;
+      while (segIdx < points.length - 1 && points[segIdx].turns < tClamped) segIdx++;
+      const p0 = points[segIdx - 1];
+      const p1 = points[segIdx];
+      const span = p1.turns - p0.turns;
+      const f = span > 1e-6 ? Math.max(0, Math.min(1, (tClamped - p0.turns) / span)) : 0;
+      return {
+        x: p0.x + f * (p1.x - p0.x),
+        y: p0.y + f * (p1.y - p0.y),
+        turns: tClamped,
+        dist: p0.dist + f * (p1.dist - p0.dist),
+        theta: p0.theta + f * (p1.theta - p0.theta),
+        kind: p1.kind,
+      };
+    }
+
+    function analyzeSegment(t0, t1) {
+      let lenCm = 0, straightCm = 0, curveCm = 0, sharpCm = 0;
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        if (p1.turns <= t0) continue;
+        if (p0.turns >= t1) break;
+        const a = Math.max(p0.turns, t0);
+        const b = Math.min(p1.turns, t1);
+        const span = p1.turns - p0.turns;
+        if (span <= 1e-6 || b <= a) continue;
+        const dCm = ((b - a) / span) * (p1.dist - p0.dist);
+        lenCm += dCm;
+        if (p1.kind === 'sharp') sharpCm += dCm;
+        else if (p1.kind === 'curve') curveCm += dCm;
+        else straightCm += dCm;
+      }
+      let kind = 'straight';
+      if (sharpCm >= Math.max(3.0, 0.08 * lenCm)) kind = 'sharp';
+      else if (sharpCm + curveCm >= Math.max(4.0, 0.16 * lenCm)) kind = 'curve';
+      return { lenCm, straightCm, curveCm, sharpCm, kind };
+    }
+
+    function ensureSegNotesAligned() {
+      const targetLen = cuts.length + 1;
+      while (segNotes.length < targetLen) {
+        segNotes.push({ speed: '', p: '', useGuard: null, note: '' });
+      }
+      if (segNotes.length > targetLen) {
+        segNotes.length = targetLen;
+      }
+    }
+
+    function computeSegments() {
+      if (points.length < 2 || cuts.length === 0) return [];
+      const total = round2(points[points.length - 1].turns);
+      cuts.sort((a, b) => a.turns - b.turns);
+      ensureSegNotesAligned();
+
+      const rawBounds = [0, ...cuts.map((c) => round2(c.turns)), total];
+      const rawSegs = [];
+      for (let i = 0; i < rawBounds.length - 1; i++) {
+        const info = analyzeSegment(rawBounds[i], rawBounds[i + 1]);
+        rawSegs.push({
+          idx: i,
+          rawStart: rawBounds[i],
+          rawEnd: rawBounds[i + 1],
+          ...info,
+        });
+      }
+
+      // Compute suggested early-braking cut points when stepping up into a tighter turn
+      const cutEffs = cuts.map((c, k) => {
+        const curKind = rawSegs[k].kind;
+        const nextKind = rawSegs[k + 1].kind;
+        const needsEarly = chkEarlyBrake.checked && SEG_META[nextKind].sev > SEG_META[curKind].sev;
+        if (!needsEarly) return { turns: round2(c.turns), isEarly: false, rawTurns: round2(c.turns) };
+        const minAllowed = k === 0 ? 0.10 : (cuts[k - 1].turns + 0.10);
+        const eff = Math.max(minAllowed, round2(c.turns - EARLY_BRAKE_TURNS));
+        return { turns: eff, isEarly: eff < round2(c.turns) - 0.01, rawTurns: round2(c.turns) };
+      });
+
+      return rawSegs.map((s, i) => {
+        const effStart = i === 0 ? 0 : cutEffs[i - 1].turns;
+        const effEnd = i === rawSegs.length - 1 ? total : cutEffs[i].turns;
+        const endEarly = i < rawSegs.length - 1 ? cutEffs[i].isEarly : false;
+        const user = segNotes[i] || { speed: '', p: '', useGuard: null, note: '' };
+        const meta = SEG_META[s.kind];
+        const useGuard = (typeof user.useGuard === 'boolean') ? user.useGuard : meta.defaultGuard;
+        return {
+          ...s,
+          effStart,
+          effEnd,
+          endEarly,
+          meta,
+          speed: user.speed || '',
+          p: user.p || '',
+          useGuard,
+          note: user.note || '',
+          cutId: i < cuts.length ? cuts[i].id : null,
+        };
+      });
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isCut = (mode === 'cut');
+      modeViewBtn.classList.toggle('active', !isCut);
+      modeViewBtn.setAttribute('aria-selected', String(!isCut));
+      modeCutBtn.classList.toggle('active', isCut);
+      modeCutBtn.setAttribute('aria-selected', String(isCut));
+      mapWrap.classList.toggle('cut-mode', isCut);
+      if (isCut) {
+        modeHint.innerHTML = '提示：點一下路線即可放 <strong>×</strong> 切段；按住已放的 <strong>×</strong> 可拖曳微調（點下方「刪 ×」或取消按鈕可移除）。';
+      } else {
+        modeHint.innerHTML = '提示：滑鼠移到線上任何位置（手機點擊／拖曳）都能看對應圈數；想自訂分段，請點上方「<strong>✕ 點 × 切段</strong>」（點擊空白處關閉提示框）。';
+      }
+      draggingCutIdx = -1;
+      hideTooltip();
+    }
+
+    function renderSegmentPanel() {
+      btnClearCuts.disabled = cuts.length === 0;
+      if (points.length < 2 || cuts.length === 0) {
+        segEmpty.style.display = 'block';
+        segContent.style.display = 'none';
+        segList.innerHTML = '';
+        return;
+      }
+
+      const segs = computeSegments();
+      segEmpty.style.display = 'none';
+      segContent.style.display = 'block';
+      segHeadTitle.textContent = `自訂分段筆記（共 ${segs.length} 段，${cuts.length} 個切點）`;
+
+      segList.innerHTML = '';
+      segs.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'seg-card kind-' + s.kind;
+
+        const isLast = (i === segs.length - 1);
+        const rangeTxt = `圖上 ${s.rawStart.toFixed(2)} → ${s.rawEnd.toFixed(2)} 圈（長約 ${s.lenCm.toFixed(0)} cm）`;
+        const cutTxt = isLast
+          ? `終點停在 ${s.rawEnd.toFixed(2)} 圈`
+          : (s.endEarly
+            ? `建議 ${s.effEnd.toFixed(2)} 圈切換（比 ×${i + 1} 提早 ${round2(s.rawEnd - s.effEnd).toFixed(2)} 圈）`
+            : `程式切點：${s.effEnd.toFixed(2)} 圈`);
+
+        const top = document.createElement('div');
+        top.className = 'seg-row-top';
+        const leftGrp = document.createElement('div');
+        leftGrp.className = 'seg-title-grp';
+        leftGrp.innerHTML =
+          `<span class="seg-idx">第 ${i + 1} 段</span>` +
+          `<span class="seg-badge ${s.meta.cls}">${s.meta.label}</span>` +
+          `<span class="seg-range">${rangeTxt}</span>` +
+          `<span class="seg-cut-note">${cutTxt}</span>`;
+        top.appendChild(leftGrp);
+
+        if (!isLast) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn-del-cut';
+          delBtn.textContent = `刪 ×${i + 1}`;
+          delBtn.addEventListener('click', () => {
+            removeCutAt(i);
+          });
+          top.appendChild(delBtn);
+        }
+
+        const stratRow = document.createElement('div');
+        stratRow.innerHTML = `<span class="seg-strat">方向：${s.meta.strat}</span>`;
+
+        const inputs = document.createElement('div');
+        inputs.className = 'seg-inputs';
+
+        const spdGrp = document.createElement('label');
+        spdGrp.className = 'seg-inp-grp';
+        spdGrp.innerHTML = '<span>實測速度</span>';
+        const spdInp = document.createElement('input');
+        spdInp.type = 'number';
+        spdInp.min = '0';
+        spdInp.max = '100';
+        spdInp.step = '1';
+        spdInp.placeholder = '自填';
+        spdInp.value = s.speed;
+        spdInp.addEventListener('input', () => {
+          ensureSegNotesAligned();
+          segNotes[i].speed = spdInp.value;
+          scheduleSave();
+        });
+        spdGrp.appendChild(spdInp);
+
+        const pGrp = document.createElement('label');
+        pGrp.className = 'seg-inp-grp';
+        pGrp.innerHTML = '<span>實測 P</span>';
+        const pInp = document.createElement('input');
+        pInp.type = 'number';
+        pInp.min = '0';
+        pInp.max = '5';
+        pInp.step = '0.05';
+        pInp.placeholder = '自填';
+        pInp.value = s.p;
+        pInp.addEventListener('input', () => {
+          ensureSegNotesAligned();
+          segNotes[i].p = pInp.value;
+          scheduleSave();
+        });
+        pGrp.appendChild(pInp);
+
+        const gLbl = document.createElement('label');
+        gLbl.className = 'seg-chk';
+        const gChk = document.createElement('input');
+        gChk.type = 'checkbox';
+        gChk.checked = s.useGuard;
+        gChk.addEventListener('change', () => {
+          ensureSegNotesAligned();
+          segNotes[i].useGuard = gChk.checked;
+          scheduleSave();
+        });
+        gLbl.appendChild(gChk);
+        const gSpan = document.createElement('span');
+        gSpan.textContent = '開防爆';
+        gLbl.appendChild(gSpan);
+
+        const nGrp = document.createElement('label');
+        nGrp.className = 'seg-inp-grp';
+        nGrp.innerHTML = '<span>備註</span>';
+        const nInp = document.createElement('input');
+        nInp.type = 'text';
+        nInp.placeholder = '例如：經過起點T線';
+        nInp.value = s.note;
+        nInp.addEventListener('input', () => {
+          ensureSegNotesAligned();
+          segNotes[i].note = nInp.value;
+          scheduleSave();
+        });
+        nGrp.appendChild(nInp);
+
+        inputs.appendChild(spdGrp);
+        inputs.appendChild(pGrp);
+        inputs.appendChild(gLbl);
+        inputs.appendChild(nGrp);
+
+        card.appendChild(top);
+        card.appendChild(stratRow);
+        card.appendChild(inputs);
+        segList.appendChild(card);
+      });
+    }
+
+    function addCut(turnsVal) {
+      if (points.length < 2) return;
+      const total = points[points.length - 1].turns;
+      const t = round2(Math.max(0.15, Math.min(total - 0.15, turnsVal)));
+      if (cuts.some((c) => Math.abs(c.turns - t) < 0.15)) {
+        showToast('這裡已經有 × 切點囉！可以直接拖曳調整位置');
+        return;
+      }
+      // Find insertion position so existing segment notes split cleanly
+      let insertIdx = cuts.findIndex((c) => c.turns > t);
+      if (insertIdx === -1) insertIdx = cuts.length;
+      ensureSegNotesAligned();
+      cuts.splice(insertIdx, 0, { id: nextCutId++, turns: t });
+      segNotes.splice(insertIdx + 1, 0, { speed: '', p: '', useGuard: null, note: '' });
+      renderSegmentPanel();
+      drawMap();
+      scheduleSave();
+      showToast(`已新增 ×${insertIdx + 1}（${t.toFixed(2)} 圈）`);
+    }
+
+    function removeCutAt(cutIdx) {
+      if (cutIdx < 0 || cutIdx >= cuts.length) return;
+      ensureSegNotesAligned();
+      cuts.splice(cutIdx, 1);
+      // Remove the segment note immediately following the deleted cut
+      segNotes.splice(cutIdx + 1, 1);
+      renderSegmentPanel();
+      drawMap();
+      scheduleSave();
+      showToast('已刪除該 × 切點');
+    }
+
+    function clearAllCuts() {
+      cuts = [];
+      segNotes = [];
+      routeAlert.classList.remove('show');
+      renderSegmentPanel();
+      drawMap();
+      scheduleSave();
+    }
+
+    function buildCopyPlanText() {
+      const segs = computeSegments();
+      if (!segs.length) return '';
+      const dVal = (globalDInput.value || '').trim();
+      const dTxt = dVal ? dVal : '固定D';
+      const lines = [
+        '// SPIKE 分段切點程式草稿（累計圈數切段，中途不歸零）',
+        `// 全場固定 D = ${dTxt}（實測請先在直線找出不發抖上限後共用）`,
+        '[A+B] 將相對位置設置為 (0)',
+        '將 [圈數] 設為 (0)',
+        '等待 (0.3) 秒',
+        '將 [上次誤差] 設為 ((C 反射光) - (D 反射光))',
+        '',
+      ];
+      segs.forEach((s, i) => {
+        const isLast = (i === segs.length - 1);
+        const earlyNote = (!isLast && s.endEarly)
+          ? `｜提早 ${round2(s.rawEnd - s.effEnd).toFixed(2)} 圈切換`
+          : '';
+        const extraNote = s.note.trim() ? `｜備註：${s.note.trim()}` : '';
+        lines.push(`// 第 ${i + 1} 段（${s.effStart.toFixed(2)} → ${s.effEnd.toFixed(2)} 圈，約 ${s.lenCm.toFixed(0)} cm｜${s.meta.label}${earlyNote}${extraNote}）`);
+        const spdTxt = (s.speed || '').trim() ? s.speed.trim() : '實測速度';
+        const pTxt = (s.p || '').trim() ? s.p.trim() : '實測P';
+        lines.push(`重複執行直到 <(圈數) > (${s.effEnd.toFixed(2)})>`);
+        if (s.useGuard) {
+          lines.push(`  防爆 (${spdTxt}) (${pTxt}) (${dTxt}) (防爆門檻) (結束門檻)`);
+        } else {
+          lines.push(`  PD雙循 (${spdTxt}) (${pTxt}) (${dTxt})`);
+        }
+        lines.push('  將 [圈數] 設為 ([絕對值] (((A 相對位置) - (B 相對位置)) / (720)))');
+        lines.push('');
+      });
+      lines.push('停止運動');
+      return lines.join('\n');
+    }
+
+    function rebuild(opts = {}) {
+      const fromInit = Boolean(opts.fromInit);
       const parsed = parseAnglesWithMeta(yawInput.value);
       const raw = parsed.values;
       const pNote = document.getElementById('parse-note');
@@ -1107,7 +1759,11 @@
       tip.style.display = 'none';
       if (raw.length === 0) {
         points = [];
+        lastRouteSig = '';
+        routeAlert.classList.remove('show');
+        renderSegmentPanel();
         drawMap();
+        if (!fromInit) scheduleSave();
         return;
       }
 
@@ -1160,10 +1816,87 @@
         });
       }
 
+      const totalTurns = points[points.length - 1].turns;
+      const sig = routeSignature(raw);
+      if (!fromInit && lastRouteSig && sig !== lastRouteSig && cuts.length > 0) {
+        const before = cuts.length;
+        cuts = cuts.filter((c) => c.turns > 0.12 && c.turns < totalTurns - 0.12);
+        ensureSegNotesAligned();
+        const dropped = before - cuts.length;
+        routeAlertText.textContent = dropped > 0
+          ? `偵測到新路線，已自動移除 ${dropped} 個超出範圍的舊 ×；剩下的要清除重切嗎？`
+          : '偵測到你貼上了新路線，要清除原本的 × 與分段筆記嗎？';
+        routeAlert.classList.add('show');
+      } else {
+        cuts = cuts.filter((c) => c.turns > 0.12 && c.turns < totalTurns - 0.12);
+        ensureSegNotesAligned();
+      }
+      lastRouteSig = sig;
+
+      renderSegmentPanel();
       drawMap();
+      if (!fromInit) scheduleSave();
     }
 
-    function drawTurnTicks(cw, ch, ox, oy, scale, ps, pe) {
+    function drawDirectionArrows(ox, oy, scale, ps, pe) {
+      if (!chkArrows.checked || points.length < 2) return;
+      let totalPx = 0;
+      const segPxLens = [0];
+      for (let i = 1; i < points.length; i++) {
+        const d = Math.hypot(
+          (points[i].x - points[i - 1].x) * scale,
+          (points[i].y - points[i - 1].y) * scale
+        );
+        totalPx += d;
+        segPxLens.push(totalPx);
+      }
+      if (totalPx < 70) return;
+
+      const spacing = Math.max(85, Math.min(130, totalPx / 9));
+      const cutPts = cuts.map((c) => getPointAtTurns(c.turns)).filter(Boolean);
+
+      ctx.save();
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+
+      let segIdx = 1;
+      for (let dist = spacing * 0.52; dist < totalPx - 26; dist += spacing) {
+        while (segIdx < points.length - 1 && segPxLens[segIdx] < dist) segIdx++;
+        const s0 = segPxLens[segIdx - 1];
+        const s1 = segPxLens[segIdx];
+        const span = s1 - s0;
+        if (span < 1e-3) continue;
+        const p0 = points[segIdx - 1];
+        const p1 = points[segIdx];
+        const f = (dist - s0) / span;
+        const px = ox + (p0.x + f * (p1.x - p0.x)) * scale;
+        const py = oy + (p0.y + f * (p1.y - p0.y)) * scale;
+
+        // Avoid overlapping start, end, or × markers
+        if (Math.hypot(px - (ox + ps.x * scale), py - (oy + ps.y * scale)) < 18) continue;
+        if (Math.hypot(px - (ox + pe.x * scale), py - (oy + pe.y * scale)) < 18) continue;
+        if (cutPts.some((cp) => Math.hypot(px - (ox + cp.x * scale), py - (oy + cp.y * scale)) < 18)) continue;
+
+        const ang = Math.atan2((p1.y - p0.y), (p1.x - p0.x));
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(-4.5, -4.2);
+        ctx.lineTo(3.8, 0);
+        ctx.lineTo(-4.5, 4.2);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 2.0;
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawTurnTicks(cw, ch, ox, oy, scale, ps, pe, placed) {
       if (!chkTicks.checked || points.length < 2) return;
       const totalTurns = points[points.length - 1].turns;
       if (totalTurns < 1) return;
@@ -1172,11 +1905,6 @@
       if (totalTurns > 45) step = 10;
       else if (totalTurns > 20) step = 5;
       else if (totalTurns > 8) step = 2;
-
-      const placed = [
-        { x: ox + ps.x * scale, y: oy + ps.y * scale, hw: 14, hh: 14 },
-        { x: ox + pe.x * scale, y: oy + pe.y * scale, hw: 14, hh: 14 },
-      ];
 
       ctx.save();
       ctx.font = '800 11px system-ui, -apple-system, sans-serif';
@@ -1195,7 +1923,6 @@
         const px = ox + lx * scale;
         const py = oy + ly * scale;
 
-        // 計算線段垂直方向，讓數字微微閃到線條旁邊不壓線
         const vx = p1.x - p0.x;
         const vy = p1.y - p0.y;
         const vl = Math.hypot(vx, vy) || 1;
@@ -1221,7 +1948,6 @@
           if (!hit) { chosen = c; break; }
         }
 
-        // 在線上畫一個小小的白色中心刻度點
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#0F172A';
         ctx.lineWidth = 1.6;
@@ -1238,17 +1964,97 @@
           ctx.strokeStyle = '#CBD5E1';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          if (ctx.roundRect) {
-            ctx.roundRect(rx, ry, tw, th, 4);
-          } else {
-            ctx.rect(rx, ry, tw, th);
-          }
+          if (ctx.roundRect) ctx.roundRect(rx, ry, tw, th, 4);
+          else ctx.rect(rx, ry, tw, th);
           ctx.fill();
           ctx.stroke();
           ctx.fillStyle = '#334155';
           ctx.fillText(label, chosen.bx, chosen.by + 0.5);
         }
       }
+      ctx.restore();
+    }
+
+    function drawCutMarkers(cw, ch, ox, oy, scale, placed) {
+      if (!cuts.length || points.length < 2) return;
+      const segs = computeSegments();
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      cuts.forEach((c, idx) => {
+        const pt = getPointAtTurns(c.turns);
+        if (!pt) return;
+        const px = ox + pt.x * scale;
+        const py = oy + pt.y * scale;
+
+        // If early braking applies to this cut, show a subtle amber dot at the earlier trigger point
+        const segAfter = segs[idx];
+        if (segAfter && segAfter.endEarly) {
+          const ep = getPointAtTurns(segAfter.effEnd);
+          if (ep) {
+            const ex = ox + ep.x * scale;
+            const ey = oy + ep.y * scale;
+            ctx.fillStyle = '#F59E0B';
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(ex, ey, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        // Bold orange circle with crisp white × directly on the track
+        ctx.fillStyle = draggingCutIdx === idx ? '#C2410C' : '#EA580C';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(px, py, draggingCutIdx === idx ? 10.5 : 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(px - 3.6, py - 3.6); ctx.lineTo(px + 3.6, py + 3.6);
+        ctx.moveTo(px + 3.6, py - 3.6); ctx.lineTo(px - 3.6, py + 3.6);
+        ctx.stroke();
+
+        // Compact label pill beside the × marker
+        ctx.font = '800 10.5px system-ui, -apple-system, sans-serif';
+        const label = `×${idx + 1}｜${c.turns.toFixed(2)}圈`;
+        const tw = ctx.measureText(label).width + 10;
+        const th = 17;
+        const hw = tw / 2;
+        const hh = th / 2;
+        const offsets = [
+          { dx: 0, dy: -20 },
+          { dx: 0, dy: 20 },
+          { dx: hw + 14, dy: 0 },
+          { dx: -(hw + 14), dy: 0 },
+        ];
+        let chosen = { bx: px, by: Math.max(hh + 4, py - 20) };
+        for (const o of offsets) {
+          const bx = px + o.dx;
+          const by = py + o.dy;
+          if (bx - hw < 4 || bx + hw > cw - 4 || by - hh < 4 || by + hh > ch - 4) continue;
+          const hit = placed.some((b) => Math.abs(bx - b.x) < hw + b.hw + 2 && Math.abs(by - b.y) < hh + b.hh + 2);
+          if (!hit) { chosen = { bx, by }; break; }
+        }
+        placed.push({ x: chosen.bx, y: chosen.by, hw, hh });
+        ctx.fillStyle = 'rgba(255, 247, 237, 0.96)';
+        ctx.strokeStyle = '#FDBA74';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(chosen.bx - hw, chosen.by - hh, tw, th, 5);
+        else ctx.rect(chosen.bx - hw, chosen.by - hh, tw, th);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#9A3412';
+        ctx.fillText(label, chosen.bx, chosen.by + 0.5);
+      });
       ctx.restore();
     }
 
@@ -1314,10 +2120,22 @@
         ctx.stroke();
       }
 
-      // Start & End markers
+      // Reserve bounding boxes for Start/End & × markers so turn ticks never collide
       const ps = points[0], pe = points[points.length - 1];
-      drawTurnTicks(cw, ch, ox, oy, scale, ps, pe);
+      drawDirectionArrows(ox, oy, scale, ps, pe);
 
+      const placed = [
+        { x: ox + ps.x * scale, y: oy + ps.y * scale, hw: 14, hh: 14 },
+        { x: ox + pe.x * scale, y: oy + pe.y * scale, hw: 14, hh: 14 },
+      ];
+      cuts.forEach((c) => {
+        const pt = getPointAtTurns(c.turns);
+        if (pt) placed.push({ x: ox + pt.x * scale, y: oy + pt.y * scale, hw: 14, hh: 14 });
+      });
+
+      drawTurnTicks(cw, ch, ox, oy, scale, ps, pe, placed);
+
+      // Start & End markers
       ctx.fillStyle = '#00A8B5';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.5;
@@ -1327,37 +2145,52 @@
       ctx.fillRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
       ctx.strokeRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
 
+      // Custom × markers rendered above ticks
+      drawCutMarkers(cw, ch, ox, oy, scale, placed);
+
       // Highlight exact projected point along the track
-      if (activePt) {
+      if (activePt && draggingCutIdx === -1) {
         const ax = ox + activePt.x * scale;
         const ay = oy + activePt.y * scale;
         ctx.save();
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
-        ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FACC15';
-        ctx.strokeStyle = '#0F172A';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (mode === 'cut') {
+          ctx.fillStyle = 'rgba(234, 88, 12, 0.22)';
+          ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#EA580C';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(ax, ay, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(ax - 3.2, ay - 3.2); ctx.lineTo(ax + 3.2, ay + 3.2);
+          ctx.moveTo(ax + 3.2, ay - 3.2); ctx.lineTo(ax - 3.2, ay + 3.2);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
+          ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FACC15';
+          ctx.strokeStyle = '#0F172A';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
         ctx.restore();
       }
     }
 
-    function hideTooltip() {
-      if (activePt !== null) {
-        activePt = null;
-        drawMap();
-      }
-      tip.style.display = 'none';
+    function findNearestCutIdx(mx, my, isTouch) {
+      const hitR = isTouch ? 24 : 15;
+      let bestIdx = -1;
+      let bestD = hitR;
+      cuts.forEach((c, idx) => {
+        const pt = getPointAtTurns(c.turns);
+        if (!pt) return;
+        const d = Math.hypot(mx - (transform.ox + pt.x * transform.scale), my - (transform.oy + pt.y * transform.scale));
+        if (d < bestD) { bestD = d; bestIdx = idx; }
+      });
+      return bestIdx;
     }
 
-    function showTooltipAt(clientX, clientY, isTouch) {
-      if (points.length < 2) return;
-      const rect = canvas.getBoundingClientRect();
-      const mx = clientX - rect.left;
-      const my = clientY - rect.top;
-      const maxHit = isTouch ? 34 : 20;
-
-      // 投影到最近線段做連續插值，滑鼠移到線上任何位置都能順順讀出圈數
+    function projectOntoTrack(mx, my, maxHit) {
+      if (points.length < 2) return null;
       let best = null;
       let bestD = maxHit;
       for (let i = 1; i < points.length; i++) {
@@ -1386,21 +2219,20 @@
           };
         }
       }
+      return best;
+    }
 
-      if (!best) {
-        hideTooltip();
-        return;
+    function hideTooltip() {
+      if (activePt !== null) {
+        activePt = null;
+        drawMap();
       }
+      tip.style.display = 'none';
+    }
 
-      activePt = best;
-      drawMap();
-
-      const px = transform.ox + best.x * transform.scale;
-      const py = transform.oy + best.y * transform.scale;
-      const dispDeg = wrapDeg(best.theta);
-      tip.textContent = `${best.turns.toFixed(2)} 圈（${best.dist.toFixed(1)} cm）｜${dispDeg}°｜${KIND_META[best.kind].label}`;
+    function placeTooltip(rect, px, py, mx, my, isTouch, text) {
+      tip.textContent = text;
       tip.style.display = 'block';
-
       const tw = tip.offsetWidth || 210;
       const th = tip.offsetHeight || 30;
       const liftY = isTouch ? 52 : 38;
@@ -1414,27 +2246,106 @@
       tip.style.top = Math.round(top) + 'px';
     }
 
+    function showTooltipAt(clientX, clientY, isTouch) {
+      if (points.length < 2) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const best = projectOntoTrack(mx, my, isTouch ? 34 : 22);
+      if (!best) {
+        hideTooltip();
+        return;
+      }
+      activePt = best;
+      drawMap();
+      const px = transform.ox + best.x * transform.scale;
+      const py = transform.oy + best.y * transform.scale;
+      const dispDeg = wrapDeg(best.theta);
+      const prefix = mode === 'cut' ? '點擊放 ×｜' : '';
+      placeTooltip(
+        rect, px, py, mx, my, isTouch,
+        `${prefix}${best.turns.toFixed(2)} 圈（${best.dist.toFixed(1)} cm）｜${dispDeg}°｜${KIND_META[best.kind].label}`
+      );
+    }
+
+    function handleCutDrag(clientX, clientY, isTouch) {
+      if (draggingCutIdx < 0 || draggingCutIdx >= cuts.length || points.length < 2) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = clientX - rect.left;
+      const my = clientY - rect.top;
+      const best = projectOntoTrack(mx, my, 90);
+      if (!best) return;
+      const total = points[points.length - 1].turns;
+      const minT = draggingCutIdx === 0 ? 0.15 : cuts[draggingCutIdx - 1].turns + 0.15;
+      const maxT = draggingCutIdx === cuts.length - 1 ? total - 0.15 : cuts[draggingCutIdx + 1].turns - 0.15;
+      if (minT <= maxT) {
+        cuts[draggingCutIdx].turns = round2(Math.max(minT, Math.min(maxT, best.turns)));
+        dragMoved = true;
+        renderSegmentPanel();
+        drawMap();
+        const pt = getPointAtTurns(cuts[draggingCutIdx].turns);
+        if (pt) {
+          placeTooltip(
+            rect,
+            transform.ox + pt.x * transform.scale,
+            transform.oy + pt.y * transform.scale,
+            mx, my, isTouch,
+            `拖曳調整 ×${draggingCutIdx + 1}｜${cuts[draggingCutIdx].turns.toFixed(2)} 圈（${pt.dist.toFixed(1)} cm）`
+          );
+        }
+      }
+    }
+
     if (window.PointerEvent) {
       canvas.addEventListener('pointerdown', (e) => {
         isPointerDown = true;
+        dragMoved = false;
+        const isTouch = e.pointerType !== 'mouse';
         if (canvas.setPointerCapture) {
           try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         }
-        showTooltipAt(e.clientX, e.clientY, e.pointerType !== 'mouse');
+        if (mode === 'cut' && points.length >= 2) {
+          const rect = canvas.getBoundingClientRect();
+          const hitCut = findNearestCutIdx(e.clientX - rect.left, e.clientY - rect.top, isTouch);
+          if (hitCut !== -1) {
+            draggingCutIdx = hitCut;
+            tip.style.display = 'none';
+            drawMap();
+            return;
+          }
+          const proj = projectOntoTrack(e.clientX - rect.left, e.clientY - rect.top, isTouch ? 34 : 24);
+          if (proj) {
+            addCut(proj.turns);
+            return;
+          }
+        }
+        showTooltipAt(e.clientX, e.clientY, isTouch);
       });
       canvas.addEventListener('pointermove', (e) => {
+        const isTouch = e.pointerType !== 'mouse';
+        if (draggingCutIdx !== -1 && isPointerDown) {
+          handleCutDrag(e.clientX, e.clientY, isTouch);
+          return;
+        }
         if (e.pointerType === 'mouse' || isPointerDown) {
-          showTooltipAt(e.clientX, e.clientY, e.pointerType !== 'mouse');
+          showTooltipAt(e.clientX, e.clientY, isTouch);
         }
       });
       canvas.addEventListener('pointerup', (e) => {
         isPointerDown = false;
+        if (draggingCutIdx !== -1) {
+          if (dragMoved) scheduleSave();
+          draggingCutIdx = -1;
+          tip.style.display = 'none';
+          drawMap();
+        }
         if (canvas.releasePointerCapture) {
           try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
         }
       });
       canvas.addEventListener('pointercancel', () => {
         isPointerDown = false;
+        draggingCutIdx = -1;
       });
       canvas.addEventListener('pointerleave', (e) => {
         if (e.pointerType === 'mouse' && !isPointerDown) hideTooltip();
@@ -1443,6 +2354,12 @@
       // Fallback for older mobile browsers without PointerEvent
       canvas.addEventListener('mousemove', (e) => showTooltipAt(e.clientX, e.clientY, false));
       canvas.addEventListener('mouseleave', hideTooltip);
+      canvas.addEventListener('click', (e) => {
+        if (mode !== 'cut' || points.length < 2) return;
+        const rect = canvas.getBoundingClientRect();
+        const proj = projectOntoTrack(e.clientX - rect.left, e.clientY - rect.top, 28);
+        if (proj) addCut(proj.turns);
+      });
       canvas.addEventListener('touchstart', (e) => {
         if (e.touches.length > 0) showTooltipAt(e.touches[0].clientX, e.touches[0].clientY, true);
       }, { passive: true });
@@ -1455,20 +2372,102 @@
       if (activePt !== null && !canvas.contains(e.target)) hideTooltip();
     });
 
-    document.getElementById('btn-clear').addEventListener('click', () => {
-      yawInput.value = '';
-      rebuild();
+    modeViewBtn.addEventListener('click', () => setMode('view'));
+    modeCutBtn.addEventListener('click', () => setMode('cut'));
+    btnClearCuts.addEventListener('click', () => {
+      clearAllCuts();
+      showToast('已清除所有 × 切點');
     });
 
-    [yawInput, intervalInput, wheelInput, sensorInput, chkTicks, chkBlack].forEach((el) => {
-      el.addEventListener('input', rebuild);
-      el.addEventListener('change', rebuild);
+    document.getElementById('btn-alert-clear').addEventListener('click', () => {
+      clearAllCuts();
+      showToast('已清除舊 ×，可以重新切段囉！');
+    });
+    document.getElementById('btn-alert-keep').addEventListener('click', () => {
+      routeAlert.classList.remove('show');
+    });
+
+    document.getElementById('btn-copy-plan').addEventListener('click', async () => {
+      const text = buildCopyPlanText();
+      if (!text) return;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('已複製切段程式文字！');
+      } catch (_) {
+        showToast('瀏覽器阻擋複製，請改用手動抄寫');
+      }
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      yawInput.value = '';
+      cuts = [];
+      segNotes = [];
+      globalDInput.value = '';
+      routeAlert.classList.remove('show');
+      rebuild();
+      showToast('已清空路線與切段筆記（硬體尺寸已保留）');
+    });
+
+    chkEarlyBrake.addEventListener('change', () => {
+      renderSegmentPanel();
+      drawMap();
+      scheduleSave();
+    });
+    globalDInput.addEventListener('input', scheduleSave);
+
+    [yawInput, intervalInput, wheelInput, sensorInput, chkTicks, chkArrows, chkBlack].forEach((el) => {
+      el.addEventListener('input', () => rebuild());
+      el.addEventListener('change', () => rebuild());
     });
     window.addEventListener('resize', drawMap);
 
-    // Load sample on first visit so students see an immediate working example
-    yawInput.value = SAMPLE_DATA;
-    rebuild();
+    // Restore auto-saved state on revisit; otherwise load SAMPLE_DATA on very first visit
+    const saved = loadState();
+    if (saved && typeof saved === 'object') {
+      yawInput.value = typeof saved.yawText === 'string' ? saved.yawText : SAMPLE_DATA;
+      if (saved.interval) intervalInput.value = saved.interval;
+      if (saved.wheel) wheelInput.value = saved.wheel;
+      if (typeof saved.sensor === 'string' && saved.sensor !== '') sensorInput.value = saved.sensor;
+      if (typeof saved.chkTicks === 'boolean') chkTicks.checked = saved.chkTicks;
+      if (typeof saved.chkArrows === 'boolean') chkArrows.checked = saved.chkArrows;
+      if (typeof saved.chkBlack === 'boolean') chkBlack.checked = saved.chkBlack;
+      if (typeof saved.chkEarlyBrake === 'boolean') chkEarlyBrake.checked = saved.chkEarlyBrake;
+      if (typeof saved.globalD === 'string') globalDInput.value = saved.globalD;
+      if (Array.isArray(saved.cuts)) {
+        cuts = saved.cuts
+          .filter((c) => c && Number.isFinite(Number(c.turns)))
+          .map((c, i) => ({ id: Number(c.id) || (i + 1), turns: round2(Number(c.turns)) }));
+      }
+      if (Array.isArray(saved.segNotes)) {
+        segNotes = saved.segNotes.map((n) => ({
+          speed: n && typeof n.speed === 'string' ? n.speed : '',
+          p: n && typeof n.p === 'string' ? n.p : '',
+          useGuard: n && typeof n.useGuard === 'boolean' ? n.useGuard : null,
+          note: n && typeof n.note === 'string' ? n.note : '',
+        }));
+      }
+      nextCutId = Math.max(Number(saved.nextCutId) || 1, ...cuts.map((c) => c.id + 1), 1);
+      lastRouteSig = typeof saved.routeSig === 'string' ? saved.routeSig : '';
+      rebuild({ fromInit: true });
+      if (saveStatus) {
+        saveStatus.classList.remove('warn');
+        saveStatus.textContent = cuts.length ? '✓ 已還原上次暫存的路線與切段' : '✓ 已自動暫存於這台裝置';
+      }
+    } else {
+      yawInput.value = SAMPLE_DATA;
+      rebuild({ fromInit: true });
+    }
     
 
     // =========================================================================
