@@ -1,6 +1,6 @@
 // 每次更新任何 HTML、圖片或資料後，請把下方 v1 改成 v2、v3...
 // 學生下次連網開啟時，瀏覽器就會自動清掉舊快取並換成新版！
-const CACHE_NAME = 'spike-toolbox-v9';
+const CACHE_NAME = 'spike-toolbox-v10';
 
 const PRECACHE_ASSETS = [
   './',
@@ -8,6 +8,25 @@ const PRECACHE_ASSETS = [
   './examples.html',
   './motor-simu.html',
   './map-builder.html',
+  './slides.html',
+  './slides/01.jpg',
+  './slides/02.jpg',
+  './slides/03.jpg',
+  './slides/04.jpg',
+  './slides/05.jpg',
+  './slides/06.jpg',
+  './slides/07.jpg',
+  './slides/08.jpg',
+  './slides/09.jpg',
+  './slides/10.jpg',
+  './slides/11.jpg',
+  './slides/12.jpg',
+  './slides/13.jpg',
+  './slides/14.jpg',
+  './slides/15.jpg',
+  './slides/16.jpg',
+  './slides/17.jpg',
+  './slides/18.jpg',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
