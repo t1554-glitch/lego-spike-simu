@@ -52,6 +52,7 @@
       min-height: 145px; resize: vertical; line-height: 1.5;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem;
     }
+    .field-hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
     .check-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
     .check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 0.85rem; font-weight: 600; color: #475569; cursor: pointer; }
 
@@ -690,8 +691,16 @@
             <input type="number" id="wheel-input" value="17.5" step="0.1" min="1" max="100" />
           </div>
         </div>
+        <div class="field-hint" style="margin:-6px 0 12px;">想讓彎道更圓更準，可把程式與這裡都改成 0.10 圈。</div>
+
+        <div class="field">
+          <label for="sensor-input">感測器到輪子距離（cm）</label>
+          <input type="number" id="sensor-input" value="0" step="0.5" min="0" max="30" />
+          <div class="field-hint">拿尺量顏色感測器（眼睛）到輪軸中心（常見 4～7 cm），填入後彎口圈數更準；填 0 則畫輪子位置。</div>
+        </div>
 
         <div class="check-list">
+          <label class="check-inline"><input type="checkbox" id="chk-ticks" checked />在線上顯示圈數刻度</label>
           <label class="check-inline"><input type="checkbox" id="chk-black" />以純黑 1.25 cm 線條預覽</label>
         </div>
 
@@ -708,12 +717,12 @@
         </div>
 
         <div class="legend">
-          <span><span class="dot" style="background:#10B981;"></span>直線段（|Δθ| &lt; 4°）</span>
-          <span><span class="dot" style="background:#0284C7;"></span>緩彎（4° ～ 12°）</span>
-          <span><span class="dot" style="background:#E11D48;"></span>急彎（&gt; 12°）</span>
+          <span title="轉彎半徑大於 60 cm"><span class="dot" style="background:#10B981;"></span>直線（很直）</span>
+          <span title="轉彎半徑 18 ～ 60 cm"><span class="dot" style="background:#0284C7;"></span>緩彎</span>
+          <span title="轉彎半徑小於 18 cm"><span class="dot" style="background:#E11D48;"></span>急彎（要減速）</span>
           <span><span class="dot" style="background:#0F172A;"></span>起點（綠圈）/ 終點（紅框）</span>
         </div>
-        <p class="hint-line">提示：電腦滑鼠移過路線、手機或平板點擊／拖曳路線即可顯示圈數與偏航角（點擊空白處關閉）。</p>
+        <p class="hint-line">提示：滑鼠移到線上任何位置（手機點擊／拖曳）都能看對應圈數；正式開快車時，建議比圖上的彎口<strong>提早 0.2～0.3 圈</strong>先減速（點擊空白處關閉提示框）。</p>
 
       </section>
     </div>
@@ -1011,6 +1020,8 @@
     const yawInput = document.getElementById('yaw-input');
     const intervalInput = document.getElementById('interval-input');
     const wheelInput = document.getElementById('wheel-input');
+    const sensorInput = document.getElementById('sensor-input');
+    const chkTicks = document.getElementById('chk-ticks');
     const chkBlack = document.getElementById('chk-black');
     const canvas = document.getElementById('map-canvas');
     const ctx = canvas.getContext('2d');
@@ -1018,8 +1029,14 @@
 
     let points = [];
     let transform = { ox: 0, oy: 0, scale: 1 };
-    let activeIdx = -1;
+    let activePt = null;
     let isPointerDown = false;
+
+    const KIND_META = {
+      'straight': { label: '直線', color: '#10B981' },
+      'curve':    { label: '緩彎', color: '#0284C7' },
+      'sharp':    { label: '急彎', color: '#E11D48' },
+    };
 
     function parseAnglesWithMeta(str) {
       if (!str.trim()) return { values: [], strippedIndex: false };
@@ -1043,11 +1060,18 @@
       };
     }
 
-    function classifyDelta(d) {
-      const ad = Math.abs(d);
-      if (ad < 4) return 'straight';
-      if (ad <= 12) return d > 0 ? 'curve-r' : 'curve-l';
-      return d > 0 ? 'sharp-r' : 'sharp-l';
+    // 依真實彎道急緩（轉彎半徑 R cm）自動上色，不管取樣間隔設 0.22 或 0.10 圈都一樣準
+    function classifyCurvature(R) {
+      if (R > 60) return 'straight';
+      if (R >= 18) return 'curve';
+      return 'sharp';
+    }
+
+    function wrapDeg(deg) {
+      let w = ((deg + 180) % 360 + 360) % 360 - 180;
+      if (w <= -180) w += 360;
+      const r = Math.round(w);
+      return r === 0 ? 0 : r;
     }
 
     function rebuild() {
@@ -1062,9 +1086,11 @@
       }
       const intervalTurns = Math.max(0.01, parseFloat(intervalInput.value) || 0.22);
       const wheelCm = Math.max(0.5, parseFloat(wheelInput.value) || 17.5);
+      const sensorRaw = parseFloat(sensorInput.value);
+      const sensorCm = Number.isFinite(sensorRaw) ? Math.max(0, Math.min(30, sensorRaw)) : 0;
       const ds = intervalTurns * wheelCm;
 
-      activeIdx = -1;
+      activePt = null;
       tip.style.display = 'none';
       if (raw.length === 0) {
         points = [];
@@ -1072,6 +1098,7 @@
         return;
       }
 
+      // 展開 ±180° 跨界跳變（背景常駐）
       const unwrapped = [raw[0]];
       for (let i = 1; i < raw.length; i++) {
         let d = raw[i] - raw[i - 1];
@@ -1080,24 +1107,136 @@
         unwrapped.push(unwrapped[i - 1] + d);
       }
 
-      points = [{ x: 0, y: 0, theta: unwrapped[0], raw: raw[0], delta: 0, turns: 0, dist: 0, kind: 'straight' }];
+      // 圓弧步長推算輪軸位置，再往前補償「感測器到輪軸距離」畫出真正黑線位置
+      let ax = 0, ay = 0;
+      const th0Rad = unwrapped[0] * Math.PI / 180;
+      const oxS = sensorCm * Math.sin(th0Rad);
+      const oyS = -sensorCm * Math.cos(th0Rad);
+
+      points = [{
+        x: 0, y: 0, theta: unwrapped[0], raw: raw[0],
+        delta: 0, turns: 0, dist: 0, radius: Infinity, kind: 'straight',
+      }];
+
       for (let i = 1; i < unwrapped.length; i++) {
         const prev = points[i - 1];
-        const d = unwrapped[i] - unwrapped[i - 1];
+        const dDeg = unwrapped[i] - unwrapped[i - 1];
+        const dRad = dDeg * Math.PI / 180;
         const midRad = ((unwrapped[i - 1] + unwrapped[i]) / 2) * Math.PI / 180;
+        const chord = Math.abs(dRad) > 1e-4 ? ds * (Math.sin(dRad / 2) / (dRad / 2)) : ds;
+
+        ax += chord * Math.sin(midRad);
+        ay -= chord * Math.cos(midRad);
+
+        const thRad = unwrapped[i] * Math.PI / 180;
+        const sx = ax + sensorCm * Math.sin(thRad) - oxS;
+        const sy = ay - sensorCm * Math.cos(thRad) - oyS;
+        const segLen = Math.hypot(sx - prev.x, sy - prev.y);
+        const radius = (Math.abs(dRad) > 1e-4 && segLen > 0.01) ? (segLen / Math.abs(dRad)) : Infinity;
+
         points.push({
-          x: prev.x + ds * Math.sin(midRad),
-          y: prev.y - ds * Math.cos(midRad),
+          x: sx,
+          y: sy,
           theta: unwrapped[i],
           raw: raw[i],
-          delta: d,
+          delta: dDeg,
           turns: i * intervalTurns,
           dist: i * ds,
-          kind: classifyDelta(d),
+          radius,
+          kind: classifyCurvature(radius),
         });
       }
 
       drawMap();
+    }
+
+    function drawTurnTicks(cw, ch, ox, oy, scale, ps, pe) {
+      if (!chkTicks.checked || points.length < 2) return;
+      const totalTurns = points[points.length - 1].turns;
+      if (totalTurns < 1) return;
+
+      let step = 1;
+      if (totalTurns > 45) step = 10;
+      else if (totalTurns > 20) step = 5;
+      else if (totalTurns > 8) step = 2;
+
+      const placed = [
+        { x: ox + ps.x * scale, y: oy + ps.y * scale, hw: 14, hh: 14 },
+        { x: ox + pe.x * scale, y: oy + pe.y * scale, hw: 14, hh: 14 },
+      ];
+
+      ctx.save();
+      ctx.font = '800 11px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      let segIdx = 1;
+      for (let target = step; target < totalTurns - step * 0.15; target += step) {
+        while (segIdx < points.length - 1 && points[segIdx].turns < target) segIdx++;
+        const p0 = points[segIdx - 1];
+        const p1 = points[segIdx];
+        const span = p1.turns - p0.turns;
+        const t = span > 1e-6 ? Math.max(0, Math.min(1, (target - p0.turns) / span)) : 0;
+        const lx = p0.x + t * (p1.x - p0.x);
+        const ly = p0.y + t * (p1.y - p0.y);
+        const px = ox + lx * scale;
+        const py = oy + ly * scale;
+
+        // 計算線段垂直方向，讓數字微微閃到線條旁邊不壓線
+        const vx = p1.x - p0.x;
+        const vy = p1.y - p0.y;
+        const vl = Math.hypot(vx, vy) || 1;
+        const nx = -vy / vl;
+        const ny = vx / vl;
+
+        const label = target + '圈';
+        const tw = ctx.measureText(label).width + 8;
+        const th = 16;
+        const hw = tw / 2;
+        const hh = th / 2;
+        const offset = 15;
+
+        const candidates = [
+          { bx: px + nx * offset, by: py + ny * offset },
+          { bx: px - nx * offset, by: py - ny * offset },
+        ];
+
+        let chosen = null;
+        for (const c of candidates) {
+          if (c.bx - hw < 4 || c.bx + hw > cw - 4 || c.by - hh < 4 || c.by + hh > ch - 4) continue;
+          const hit = placed.some((b) => Math.abs(c.bx - b.x) < hw + b.hw + 3 && Math.abs(c.by - b.y) < hh + b.hh + 3);
+          if (!hit) { chosen = c; break; }
+        }
+
+        // 在線上畫一個小小的白色中心刻度點
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(px, py, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (chosen) {
+          placed.push({ x: chosen.bx, y: chosen.by, hw, hh });
+          const rx = chosen.bx - hw;
+          const ry = chosen.by - hh;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          if (ctx.roundRect) {
+            ctx.roundRect(rx, ry, tw, th, 4);
+          } else {
+            ctx.rect(rx, ry, tw, th);
+          }
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#334155';
+          ctx.fillText(label, chosen.bx, chosen.by + 0.5);
+        }
+      }
+      ctx.restore();
     }
 
     function drawMap() {
@@ -1124,10 +1263,10 @@
       let minY = Math.min(...points.map((p) => p.y));
       let maxY = Math.max(...points.map((p) => p.y));
 
-      const padCm = 12;
+      const padCm = 14;
       minX -= padCm; maxX += padCm; minY -= padCm; maxY += padCm;
 
-      const scale = Math.min((cw - 44) / Math.max(10, maxX - minX), (ch - 44) / Math.max(10, maxY - minY));
+      const scale = Math.min((cw - 56) / Math.max(10, maxX - minX), (ch - 56) / Math.max(10, maxY - minY));
       const ox = cw / 2 - ((minX + maxX) / 2) * scale;
       const oy = ch / 2 - ((minY + maxY) / 2) * scale;
       transform = { ox, oy, scale };
@@ -1149,13 +1288,12 @@
       }
 
       // Draw track segments
-      const colMap = { 'straight': '#10B981', 'curve-r': '#0284C7', 'curve-l': '#0284C7', 'sharp-r': '#E11D48', 'sharp-l': '#E11D48' };
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       const linePx = chkBlack.checked ? Math.max(2, 1.25 * scale) : Math.max(3.5, Math.min(8, 1.25 * scale));
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1], p1 = points[i];
-        ctx.strokeStyle = chkBlack.checked ? '#000000' : colMap[p1.kind];
+        ctx.strokeStyle = chkBlack.checked ? '#000000' : KIND_META[p1.kind].color;
         ctx.lineWidth = linePx;
         ctx.beginPath();
         ctx.moveTo(ox + p0.x * scale, oy + p0.y * scale);
@@ -1165,6 +1303,8 @@
 
       // Start & End markers
       const ps = points[0], pe = points[points.length - 1];
+      drawTurnTicks(cw, ch, ox, oy, scale, ps, pe);
+
       ctx.fillStyle = '#00A8B5';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.5;
@@ -1174,11 +1314,10 @@
       ctx.fillRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
       ctx.strokeRect(ox + pe.x * scale - 6, oy + pe.y * scale - 6, 12, 12);
 
-      // Highlight selected / hovered point so finger never hides the exact location
-      if (activeIdx >= 0 && activeIdx < points.length) {
-        const pa = points[activeIdx];
-        const ax = ox + pa.x * scale;
-        const ay = oy + pa.y * scale;
+      // Highlight exact projected point along the track
+      if (activePt) {
+        const ax = ox + activePt.x * scale;
+        const ay = oy + activePt.y * scale;
         ctx.save();
         ctx.fillStyle = 'rgba(15, 23, 42, 0.16)';
         ctx.beginPath(); ctx.arc(ax, ay, 13, 0, Math.PI * 2); ctx.fill();
@@ -1191,8 +1330,8 @@
     }
 
     function hideTooltip() {
-      if (activeIdx !== -1) {
-        activeIdx = -1;
+      if (activePt !== null) {
+        activePt = null;
         drawMap();
       }
       tip.style.display = 'none';
@@ -1203,26 +1342,53 @@
       const rect = canvas.getBoundingClientRect();
       const mx = clientX - rect.left;
       const my = clientY - rect.top;
-      const maxHit = isTouch ? 34 : 18;
-      let best = null, bestD = maxHit;
-      points.forEach((p, idx) => {
-        const d = Math.hypot(mx - (transform.ox + p.x * transform.scale), my - (transform.oy + p.y * transform.scale));
-        if (d < bestD) { bestD = d; best = { p, idx }; }
-      });
+      const maxHit = isTouch ? 34 : 20;
+
+      // 投影到最近線段做連續插值，滑鼠移到線上任何位置都能順順讀出圈數
+      let best = null;
+      let bestD = maxHit;
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1];
+        const p1 = points[i];
+        const x0 = transform.ox + p0.x * transform.scale;
+        const y0 = transform.oy + p0.y * transform.scale;
+        const x1 = transform.ox + p1.x * transform.scale;
+        const y1 = transform.oy + p1.y * transform.scale;
+        const vx = x1 - x0;
+        const vy = y1 - y0;
+        const len2 = vx * vx + vy * vy;
+        const t = len2 > 1e-6 ? Math.max(0, Math.min(1, ((mx - x0) * vx + (my - y0) * vy) / len2)) : 0;
+        const cx = x0 + t * vx;
+        const cy = y0 + t * vy;
+        const d = Math.hypot(mx - cx, my - cy);
+        if (d < bestD) {
+          bestD = d;
+          best = {
+            x: p0.x + t * (p1.x - p0.x),
+            y: p0.y + t * (p1.y - p0.y),
+            turns: p0.turns + t * (p1.turns - p0.turns),
+            dist: p0.dist + t * (p1.dist - p0.dist),
+            theta: p0.theta + t * (p1.theta - p0.theta),
+            kind: p1.kind,
+          };
+        }
+      }
+
       if (!best) {
         hideTooltip();
         return;
       }
-      if (activeIdx !== best.idx) {
-        activeIdx = best.idx;
-        drawMap();
-      }
-      const px = transform.ox + best.p.x * transform.scale;
-      const py = transform.oy + best.p.y * transform.scale;
-      tip.textContent = `#${best.idx}｜${best.p.turns.toFixed(2)} 圈 (${best.p.dist.toFixed(1)} cm)｜${best.p.raw}°`;
+
+      activePt = best;
+      drawMap();
+
+      const px = transform.ox + best.x * transform.scale;
+      const py = transform.oy + best.y * transform.scale;
+      const dispDeg = wrapDeg(best.theta);
+      tip.textContent = `${best.turns.toFixed(2)} 圈（${best.dist.toFixed(1)} cm）｜${dispDeg}°｜${KIND_META[best.kind].label}`;
       tip.style.display = 'block';
 
-      const tw = tip.offsetWidth || 190;
+      const tw = tip.offsetWidth || 210;
       const th = tip.offsetHeight || 30;
       const liftY = isTouch ? 52 : 38;
       let left = isTouch ? px - tw / 2 : mx + 12;
@@ -1273,7 +1439,7 @@
     }
 
     document.addEventListener('pointerdown', (e) => {
-      if (activeIdx !== -1 && !canvas.contains(e.target)) hideTooltip();
+      if (activePt !== null && !canvas.contains(e.target)) hideTooltip();
     });
 
     document.getElementById('btn-clear').addEventListener('click', () => {
@@ -1281,7 +1447,7 @@
       rebuild();
     });
 
-    [yawInput, intervalInput, wheelInput, chkBlack].forEach((el) => {
+    [yawInput, intervalInput, wheelInput, sensorInput, chkTicks, chkBlack].forEach((el) => {
       el.addEventListener('input', rebuild);
       el.addEventListener('change', rebuild);
     });
